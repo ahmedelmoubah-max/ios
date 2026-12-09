@@ -43,8 +43,9 @@
         }
       },
       "groups": {
-        ".read": "auth != null",
+        ".read": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true",
         "$groupId": {
+          ".read": "auth != null && (root.child('deutschA1').child('admins').child(auth.uid).val() === true || root.child('deutschA1').child('users').child(auth.uid).child('groupId').val() === $groupId)",
           ".write": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true"
         }
       },
@@ -97,6 +98,20 @@
       "managedPageVersions": {
         ".read": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true",
         ".write": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true"
+      },
+      "courseProgress": {
+        ".read": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true",
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || root.child('deutschA1').child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      },
+      "taskProgress": {
+        ".read": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true",
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || root.child('deutschA1').child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && (auth.uid === $uid || root.child('deutschA1').child('admins').child(auth.uid).val() === true)"
+        }
       }
     }
   }

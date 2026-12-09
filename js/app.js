@@ -499,6 +499,7 @@ let adminGroupLevelDraft = null;
 let adminGroupLessonDrafts = {};
 let adminEditingStudentLessonsId = null;
 let activityTimer = null;
+let activityListenersBound = false;
 let lastActivityTick = Date.now();
 let secondaryAuth = null;
 
@@ -531,6 +532,164 @@ function saveUsers(users){
 }
 function readAllResults(){ return cloudResults || {}; }
 function readSession(){ return null; }
+
+// Offline student mode is available only after a successful online student login.
+// No password or Firebase credential is stored in this cache.
+const OFFLINE_STUDENT_CACHE_KEY = "deutsch_a1_offline_student_cache_v1";
+const OFFLINE_SYNC_QUEUE_KEY = "deutsch_a1_offline_sync_queue_v1";
+
+function readOfflineStudentSnapshot(){
+  try{
+    const value=JSON.parse(localStorage.getItem(OFFLINE_STUDENT_CACHE_KEY)||"null");
+    return value && value.version===1 && value.user && value.profile ? value : null;
+  }catch(error){return null;}
+}
+function persistOfflineStudentSnapshot(){
+  if(!currentUser || currentUser.role!=="student" || !currentUser.id || !currentStudentProfile) return false;
+  const uid=String(currentUser.id);
+  const snapshot={
+    version:1,
+    user:{id:uid,role:"student",name:String(currentUser.name||currentStudentProfile.name||"Student"),email:String(currentUser.email||currentStudentProfile.email||"")},
+    profile:currentStudentProfile,
+    results:cloudResults?.[uid]||{},
+    activity:cloudActivity?.[uid]||{},
+    taskProgress:cloudTaskProgress?.[uid]||{},
+    group:currentStudentGroup||null,
+    contentMeta:adminContentMeta||{},
+    savedAt:new Date().toISOString()
+  };
+  try{localStorage.setItem(OFFLINE_STUDENT_CACHE_KEY,JSON.stringify(snapshot));return true;}
+  catch(error){console.warn("Offline student snapshot could not be stored:",error);return false;}
+}
+function restoreOfflineStudentSnapshot(expectedUid=null){
+  const snapshot=readOfflineStudentSnapshot();
+  if(!snapshot || snapshot.user.role!=="student" || !snapshot.user.id) return false;
+  if(expectedUid && String(expectedUid)!==String(snapshot.user.id)) return false;
+  if(snapshot.profile.active===false || snapshot.profile._systemPlaceholder) return false;
+  const uid=String(snapshot.user.id);
+  currentUser={...snapshot.user,role:"student"};
+  currentStudentProfile=snapshot.profile||{};
+  currentStudentGroup=snapshot.group||null;
+  cloudUsers=[{id:uid,...currentStudentProfile}];
+  cloudResults={[uid]:snapshot.results||{}};
+  cloudActivity={[uid]:snapshot.activity||{}};
+  cloudTaskProgress={[uid]:snapshot.taskProgress||{}};
+  adminContentMeta=snapshot.contentMeta||{};
+  try{
+    localStorage.setItem(AUTH_USERS_KEY,JSON.stringify(cloudUsers));
+    localStorage.setItem(AUTH_RESULTS_KEY,JSON.stringify(cloudResults));
+  }catch(error){}
+  // Restore pending writes that may not have reached Firebase before the last shutdown.
+  applyPendingOfflineQueueToLocalState();
+  // Merge standalone worksheet scores that were saved while the main app was closed.
+  syncEmbeddedProgressFromLocalStorage();
+  persistOfflineStudentSnapshot();
+  page="home";
+  return true;
+}
+function canWriteStudentCloud(uid){
+  return Boolean(uid && navigator.onLine && firebaseReady && firebaseDb && firebaseAuth?.currentUser?.uid===String(uid));
+}
+function readOfflineSyncQueue(){
+  try{const value=JSON.parse(localStorage.getItem(OFFLINE_SYNC_QUEUE_KEY)||"[]");return Array.isArray(value)?value:[];}
+  catch(error){return [];}
+}
+function queueOfflineSync(type,uid,key,value){
+  if(!uid || !type || !key) return;
+  const queue=readOfflineSyncQueue();
+  if(type==="result"){
+    queue.push({type,uid:String(uid),key:String(key),value,queuedAt:new Date().toISOString()});
+  }else{
+    const index=queue.findIndex(item=>item.type===type && item.uid===String(uid) && item.key===String(key));
+    if(index>=0) queue[index]={...queue[index],value:{...(queue[index].value||{}),...(value||{})},queuedAt:new Date().toISOString()};
+    else queue.push({type,uid:String(uid),key:String(key),value,queuedAt:new Date().toISOString()});
+  }
+  try{localStorage.setItem(OFFLINE_SYNC_QUEUE_KEY,JSON.stringify(queue));}
+  catch(error){console.warn("Offline changes could not be queued:",error);}
+}
+function syncStudentResultToFirebase(uid,moduleId,result){
+  return firebaseDb.ref(`${DEUTSCH_A1_PATH}/results/${uid}/${moduleId}`).transaction(current=>{
+    const old=current||{};
+    const oldTime=Date.parse(old.updatedAt||"")||0;
+    const incomingTime=Date.parse(result.updatedAt||"")||0;
+    const latest=oldTime>incomingTime?old:result;
+    return {
+      ...old,...latest,
+      learnedWords:{...(old.learnedWords&&typeof old.learnedWords==="object"?old.learnedWords:{}),...(result.learnedWords&&typeof result.learnedWords==="object"?result.learnedWords:{})},
+      itemHistory:studentMergeItemHistory(old,result),
+      itemHistoryAttemptId:String(oldTime>incomingTime?(old.itemHistoryAttemptId||old.attemptId||""):(result.attemptId||old.itemHistoryAttemptId||old.attemptId||"")),
+      attempts:(Number(old.attempts)||0)+(result.attemptId?(old.attemptId===result.attemptId?0:1):1),
+      bestPercent:Math.max(Number(old.bestPercent)||0,Number(result.percent)||0)
+    };
+  });
+}
+async function syncOfflineChanges(){
+  const uid=String(currentUser?.id||"");
+  if(!uid || currentUser?.role!=="student" || !canWriteStudentCloud(uid)) return false;
+  const queue=readOfflineSyncQueue();
+  if(!queue.length) return true;
+  const remaining=[];
+  for(let index=0;index<queue.length;index++){
+    const item=queue[index];
+    if(!item || item.uid!==uid){remaining.push(item);continue;}
+    try{
+      if(item.type==="result") await syncStudentResultToFirebase(uid,item.key,item.value||{});
+      else if(item.type==="courseProgress") await firebaseDb.ref(`${DEUTSCH_A1_PATH}/courseProgress/${uid}/${item.key}`).set(item.value||{});
+      else if(item.type==="taskProgress") await firebaseDb.ref(`${DEUTSCH_A1_PATH}/taskProgress/${uid}/${item.key}`).update(item.value||{});
+      else remaining.push(item);
+    }catch(error){
+      console.warn("Offline sync paused; changes remain on this device:",error);
+      remaining.push(item,...queue.slice(index+1));
+      break;
+    }
+  }
+  try{localStorage.setItem(OFFLINE_SYNC_QUEUE_KEY,JSON.stringify(remaining));}catch(error){}
+  return remaining.length===0;
+}
+function applyPendingOfflineQueueToLocalState(){
+  if(!currentUser || currentUser.role!=="student") return;
+  const uid=String(currentUser.id);
+  const queue=readOfflineSyncQueue().filter(item=>item && item.uid===uid);
+  if(!queue.length) return;
+  if(!cloudResults[uid]) cloudResults[uid]={};
+  if(!cloudTaskProgress[uid]) cloudTaskProgress[uid]={};
+  let resultsChanged=false, tasksChanged=false, courseChanged=false;
+  const courseRecords=courseProgressRecords();
+  queue.forEach(item=>{
+    if(item.type==="result"){
+      const result=item.value||{};
+      const previous=cloudResults[uid][item.key]||{};
+      const previousTime=Date.parse(previous.updatedAt||"")||0;
+      const incomingTime=Date.parse(result.updatedAt||"")||0;
+      const latest=previousTime>incomingTime?previous:result;
+      const isNewAttempt=result.attemptId ? previous.attemptId!==result.attemptId : previous.updatedAt!==result.updatedAt;
+      cloudResults[uid][item.key]={
+        ...previous,...latest,
+        itemHistory:studentMergeItemHistory(previous,result),
+        itemHistoryAttemptId:String(previousTime>incomingTime?(previous.itemHistoryAttemptId||previous.attemptId||""):(result.attemptId||previous.itemHistoryAttemptId||previous.attemptId||"")),
+        attempts:(Number(previous.attempts)||0)+(isNewAttempt?1:0),
+        bestPercent:Math.max(Number(previous.bestPercent)||0,Number(result.percent)||0)
+      };
+      resultsChanged=true;
+    }else if(item.type==="taskProgress"){
+      cloudTaskProgress[uid][item.key]={...(cloudTaskProgress[uid][item.key]||{}),...(item.value||{})};
+      tasksChanged=true;
+    }else if(item.type==="courseProgress"){
+      courseRecords[item.key]={...(courseRecords[item.key]||{}),...(item.value||{})};
+      courseChanged=true;
+    }
+  });
+  try{
+    if(resultsChanged) localStorage.setItem(AUTH_RESULTS_KEY,JSON.stringify(cloudResults));
+    if(courseChanged) localStorage.setItem(courseProgressStorageKey(),JSON.stringify(courseRecords));
+  }catch(error){console.warn("Pending offline progress could not be merged locally:",error);}
+  if(resultsChanged || tasksChanged || courseChanged) persistOfflineStudentSnapshot();
+}
+function isOfflineLikeError(error){
+  const message=String(error?.message||error||"").toLowerCase();
+  const code=String(error?.code||"").toLowerCase();
+  return navigator.onLine===false || /network|offline|disconnected|timed out|timeout|unavailable/.test(message) || /network|disconnected|unavailable/.test(code);
+}
 
 async function loadDeutschA1Data(){
   if (!firebaseReady) throw new Error("Firebase ist nicht verfügbar.");
@@ -607,7 +766,11 @@ async function loadDeutschA1Data(){
   localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(cloudUsers));
   localStorage.setItem(AUTH_RESULTS_KEY, JSON.stringify(cloudResults));
   // Merge any exercise progress saved by an embedded page before the student signs out.
-  if (currentUser && currentUser.role === "student") syncEmbeddedProgressFromLocalStorage();
+  if (currentUser && currentUser.role === "student"){
+    applyPendingOfflineQueueToLocalState();
+    syncEmbeddedProgressFromLocalStorage();
+    persistOfflineStudentSnapshot();
+  }
   if (currentUser && currentUser.role === "admin") startAdminResultsRealtimeSync();
 }
 
@@ -700,21 +863,18 @@ function saveStudentResult(moduleId,title,points,maxPoints,extra={}){
     bestPercent:Math.max(Number(previous.bestPercent)||0, Number(result.percent)||0)
   };
   localStorage.setItem(AUTH_RESULTS_KEY, JSON.stringify(cloudResults));
-  if (firebaseReady && !demoMode) {
-    firebaseDb.ref(`${DEUTSCH_A1_PATH}/results/${currentUser.id}/${moduleId}`).transaction(current => {
-      const old = current || {};
-      return {
-        ...result,
-        learnedWords:{...(old.learnedWords&&typeof old.learnedWords==="object"?old.learnedWords:{}),...(result.learnedWords&&typeof result.learnedWords==="object"?result.learnedWords:{})},
-        itemHistory:studentMergeItemHistory(old,result),
-        itemHistoryAttemptId:String(result.attemptId || old.itemHistoryAttemptId || old.attemptId || ""),
-        attempts:(Number(old.attempts)||0)+(result.attemptId ? (old.attemptId===result.attemptId?0:1) : 1),
-        bestPercent:Math.max(Number(old.bestPercent)||0, Number(result.percent)||0)
-      };
-    }).catch(err => {
-      console.error(err);
-      showToast("Ergebnis konnte nicht in Firebase gespeichert werden.");
-    });
+  persistOfflineStudentSnapshot();
+  if(!demoMode){
+    if(canWriteStudentCloud(currentUser.id)){
+      syncStudentResultToFirebase(currentUser.id,moduleId,result).catch(err=>{
+        console.warn("Result saved locally; cloud sync will retry:",err);
+        queueOfflineSync("result",currentUser.id,moduleId,result);
+        persistOfflineStudentSnapshot();
+        showToast("تحفظات النتيجة فالجهاز، وغادي تتزامن ملي يرجع الاتصال.");
+      });
+    }else{
+      queueOfflineSync("result",currentUser.id,moduleId,result);
+    }
   }
 }
 
@@ -1036,7 +1196,7 @@ function getStudentLessonAccess(lessonIndex,level="A1"){
   return true;
 }
 function recordStudentLogin(uid){
-  if(!firebaseReady || !uid) return Promise.resolve();
+  if(!canWriteStudentCloud(uid)) return Promise.resolve();
   const key=localDateKey(), now=new Date().toISOString();
   const ref=firebaseDb.ref(`${DEUTSCH_A1_PATH}/activity/${uid}/${key}`);
   return ref.transaction(current=>{
@@ -1051,7 +1211,7 @@ function recordStudentLogin(uid){
   });
 }
 function flushStudentActiveTime(){
-  if(!currentUser || currentUser.role!=="student" || !firebaseReady) {
+  if(!currentUser || currentUser.role!=="student" || !canWriteStudentCloud(currentUser.id)) {
     lastActivityTick=Date.now(); return;
   }
   const now=Date.now();
@@ -1091,9 +1251,12 @@ function startStudentActivityTracking(){
   if(activityTimer) window.clearInterval(activityTimer);
   lastActivityTick=Date.now();
   activityTimer=window.setInterval(flushStudentActiveTime,15000);
-  document.addEventListener("visibilitychange",()=>{lastActivityTick=Date.now();});
-  window.addEventListener("focus",()=>{lastActivityTick=Date.now();});
-  window.addEventListener("beforeunload",flushStudentActiveTime);
+  if(!activityListenersBound){
+    document.addEventListener("visibilitychange",()=>{lastActivityTick=Date.now();});
+    window.addEventListener("focus",()=>{lastActivityTick=Date.now();});
+    window.addEventListener("beforeunload",flushStudentActiveTime);
+    activityListenersBound=true;
+  }
 }
 function getLatestLogin(activityByDay){
   let latest=null;
@@ -1824,34 +1987,34 @@ function getStudentAssignedTaskProgress(taskId,task=null){
   return cloudTaskProgress?.[currentUser?.id]?.[key]||{};
 }
 async function markStudentAssignedTaskStarted(taskId){
-  if(!currentUser || currentUser.role!=="student" || !firebaseReady || demoMode)return;
+  if(!currentUser || currentUser.role!=="student" || demoMode)return;
   const task=getStudentAssignedDailyTasksForToday().find(item=>item.id===taskId);
+  if(!task)return;
   const progressKey=assignedTaskProgressKey(taskId,task);
   const previous=getStudentAssignedTaskProgress(taskId,task);
   const now=new Date().toISOString();
   const patch={startedAt:previous.startedAt||now,lastOpenedAt:now};
-  await firebaseDb.ref(`${DEUTSCH_A1_PATH}/taskProgress/${currentUser.id}/${progressKey}`).update(patch);
   if(!cloudTaskProgress[currentUser.id])cloudTaskProgress[currentUser.id]={};
   cloudTaskProgress[currentUser.id][progressKey]={...previous,...patch};
+  queueOfflineSync("taskProgress",currentUser.id,progressKey,patch);
+  persistOfflineStudentSnapshot();
+  if(canWriteStudentCloud(currentUser.id)) await syncOfflineChanges();
 }
 async function completeStudentAssignedTask(taskId){
-  if(!currentUser || currentUser.role!=="student" || !firebaseReady || demoMode){showToast("خاصك تكون داخل بحساب تلميذ باش يتسجل الإنجاز.");return;}
+  if(!currentUser || currentUser.role!=="student" || demoMode){showToast("خاصك تكون داخل بحساب تلميذ باش يتسجل الإنجاز.");return;}
   const task=getStudentAssignedDailyTasksForToday().find(item=>item.id===taskId);
   if(!task)return;
   const progressKey=assignedTaskProgressKey(taskId,task);
   const now=new Date().toISOString();
   const previous=getStudentAssignedTaskProgress(taskId,task);
   const patch={startedAt:previous.startedAt||now,done:true,completedAt:now,updatedAt:now};
-  try{
-    await firebaseDb.ref(`${DEUTSCH_A1_PATH}/taskProgress/${currentUser.id}/${progressKey}`).update(patch);
-    if(!cloudTaskProgress[currentUser.id])cloudTaskProgress[currentUser.id]={};
-    cloudTaskProgress[currentUser.id][progressKey]={...previous,...patch};
-    showToast("تسجلات المهمة كمكتملة. أحسنت!");
-    renderHome();
-  }catch(error){
-    console.error("Assigned task completion could not be saved:",error);
-    showToast("ما قدرناش نسجلو إنجاز المهمة. تحقق من Firebase Rules.");
-  }
+  if(!cloudTaskProgress[currentUser.id])cloudTaskProgress[currentUser.id]={};
+  cloudTaskProgress[currentUser.id][progressKey]={...previous,...patch};
+  queueOfflineSync("taskProgress",currentUser.id,progressKey,patch);
+  persistOfflineStudentSnapshot();
+  if(canWriteStudentCloud(currentUser.id)) await syncOfflineChanges();
+  showToast(canWriteStudentCloud(currentUser.id)?"تسجلات المهمة كمكتملة. أحسنت!":"تحفظ الإنجاز فالجهاز، وغادي يتزامن ملي يرجع الاتصال.");
+  renderHome();
 }
 function openAssignedDailyTaskDefault(task){
   const level=normalizeGroupCourseLevel(currentStudentGroup?.level||"A1");
@@ -2526,17 +2689,14 @@ function saveCourseProgress(level,no,change,writeCloud=true){
     startedAt:previous.startedAt||new Date().toISOString(), updatedAt:new Date().toISOString()};
   records[id]=next;
   try{localStorage.setItem(courseProgressStorageKey(),JSON.stringify(records));}catch(error){console.warn("Course progress could not be stored",error);}
-  if(writeCloud && firebaseReady && firebaseDb && !demoMode){
-    // A dedicated per-student node keeps course resume separate from graded test results.
-    if(activeCourseSaveTimer) clearTimeout(activeCourseSaveTimer);
-    activeCourseSaveTimer=setTimeout(()=>{
-      const record=getCourseProgress(level,no);
-      if(!record) return;
-      firebaseDb.ref(`${DEUTSCH_A1_PATH}/courseProgress/${currentUser.id}/${id}`)
-        .set(record).catch(error=>{
-          if(!courseRemoteWarned){console.warn("Cloud sync for course progress requires Firebase courseProgress rules",error);courseRemoteWarned=true;}
-        });
-    },1100);
+  persistOfflineStudentSnapshot();
+  if(writeCloud && !demoMode){
+    // Save locally first; the queued write survives a reload while the device is offline.
+    queueOfflineSync("courseProgress",currentUser.id,id,next);
+    if(canWriteStudentCloud(currentUser.id)){
+      if(activeCourseSaveTimer) clearTimeout(activeCourseSaveTimer);
+      activeCourseSaveTimer=setTimeout(()=>{syncOfflineChanges();},1100);
+    }
   }
   return next;
 }
@@ -2604,7 +2764,7 @@ function trackStandaloneVocabularyFrame(frame,level,no){
   });
 }
 async function loadStudentCourseProgressCloud(){
-  if(!currentUser || currentUser.role!=="student" || !firebaseReady || demoMode) return;
+  if(!currentUser || currentUser.role!=="student" || !firebaseReady || !navigator.onLine || !firebaseAuth?.currentUser || firebaseAuth.currentUser.uid!==currentUser.id || demoMode) return;
   const uid=currentUser.id;
   try{
     const snapshot=await firebaseDb.ref(`${DEUTSCH_A1_PATH}/courseProgress/${uid}`).once("value");
@@ -5641,6 +5801,8 @@ async function loginFromForm(){
     const profileSnap = await firebaseDb.ref(`${DEUTSCH_A1_PATH}/users/${uid}`).once("value");
     const profile = profileSnap.val();
     if (!profile || profile.active === false || profile._systemPlaceholder) {
+      const cachedOffline=readOfflineStudentSnapshot();
+      if(cachedOffline?.user?.id===uid) localStorage.removeItem(OFFLINE_STUDENT_CACHE_KEY);
       await firebaseAuth.signOut();
       setLoginMessage("Dieses Schülerkonto wurde nicht gefunden oder ist deaktiviert.");
       return;
@@ -5648,6 +5810,7 @@ async function loginFromForm(){
     currentStudentProfile = profile;
     currentUser = {id:uid, role:"student", name:profile.name || email, email:profile.email || email};
     localStorage.setItem("deutsch_a1_session_v1", JSON.stringify({id:uid, role:"student"}));
+    await syncOfflineChanges();
     await loadDeutschA1Data();
     await recordStudentLogin(uid);
     startStudentActivityTracking();
@@ -9198,7 +9361,7 @@ function logout(){
   stopAdminResultsRealtimeSync();
   stopStudentGroupTasksRealtimeSync();
   if (firebaseReady) firebaseAuth.signOut().catch(console.error);
-  localStorage.removeItem(AUTH_SESSION_KEY);localStorage.removeItem("deutsch_a1_session_v1");if(activityTimer)window.clearInterval(activityTimer);currentUser=null;currentStudentProfile=null;currentStudentGroup=null;page="login";
+  localStorage.removeItem(AUTH_SESSION_KEY);localStorage.removeItem("deutsch_a1_session_v1");localStorage.removeItem(OFFLINE_STUDENT_CACHE_KEY);if(activityTimer)window.clearInterval(activityTimer);currentUser=null;currentStudentProfile=null;currentStudentGroup=null;page="login";
   if("speechSynthesis" in window) window.speechSynthesis.cancel();
   render();
 }
@@ -11650,6 +11813,13 @@ window.addEventListener("message",function(event){
     saveEmbeddedProgressReport(data);
     return;
   }
+  if(data.type==="deutsch-a2-close-test"){
+    document.documentElement.classList.remove("challenge-fullscreen-open");
+    document.body.classList.remove("challenge-fullscreen-open");
+    page=a2TestReturnPage||"a2-level-home";
+    render();
+    return;
+  }
   if(data.type==="deutsch-a1-close-test"){
     document.documentElement.classList.remove("challenge-fullscreen-open");
     document.body.classList.remove("challenge-fullscreen-open");
@@ -13059,12 +13229,23 @@ window.addEventListener("resize",refreshUiTextBaselines);
 document.addEventListener("load",event=>{if(event.target?.tagName==="IFRAME")broadcastSettingsTranslationLanguage();},true);
 
 async function bootDeutschA1(){
-  // All access now requires a real Firebase-authenticated student or administrator account.
-  // Local file previews and the former Sara demo account are intentionally disabled.
-  if (!firebaseReady) { renderLogin(); setLoginMessage("Firebase konnte nicht initialisiert werden."); return; }
+  // Online access is Firebase-authenticated. Offline access is a limited, local-only
+  // continuation for the last student who successfully signed in on this device.
+  if (!firebaseReady) {
+    if(!navigator.onLine && restoreOfflineStudentSnapshot()){
+      render();
+      showToast("أنت الآن في وضع Offline. النتائج والتقدم يتحفظو فالجهاز.");
+      return;
+    }
+    renderLogin(); setLoginMessage("Firebase غير متاح. اتصل بالإنترنت أولاً لتسجيل الدخول."); return;
+  }
   firebaseAuth.onAuthStateChanged(async authUser => {
     if (!authUser) {
       stopAdminResultsRealtimeSync();
+      if(!navigator.onLine && restoreOfflineStudentSnapshot()){
+        render(); showToast("وضع Offline: تقدر تكمل الدروس المحمّلة."); return;
+      }
+      if(navigator.onLine) localStorage.removeItem(OFFLINE_STUDENT_CACHE_KEY);
       currentUser = null; page = "login"; render(); return;
     }
     try {
@@ -13077,22 +13258,57 @@ async function bootDeutschA1(){
       const profileSnap = await firebaseDb.ref(`${DEUTSCH_A1_PATH}/users/${uid}`).once("value");
       const profile = profileSnap.val();
       if (!profile || profile.active === false || profile._systemPlaceholder) {
+        localStorage.removeItem(OFFLINE_STUDENT_CACHE_KEY);
         await firebaseAuth.signOut(); currentUser=null; page="login"; render();
         setLoginMessage("Dieses Schülerkonto wurde nicht gefunden oder ist deaktiviert."); return;
       }
       currentStudentProfile = profile;
       currentUser = {id:uid, role:"student", name:profile.name || authUser.email, email:profile.email || authUser.email};
       localStorage.setItem("deutsch_a1_session_v1", JSON.stringify({id:uid, role:"student"}));
+      await syncOfflineChanges();
       await loadDeutschA1Data();
+      await syncOfflineChanges();
       startStudentActivityTracking();
       if(!applyTabFromHash()) page="home"; render();
     } catch(error) {
-      console.error(error); currentUser=null; page="login"; render();
+      console.error(error);
+      if(isOfflineLikeError(error) && restoreOfflineStudentSnapshot(authUser.uid)){
+        render(); showToast("تعذر الاتصال بالخادم. كمل باستعمال البيانات المحفوظة على الجهاز."); return;
+      }
+      currentUser=null; page="login"; render();
       setLoginMessage("Daten konnten nicht geladen werden. Bitte Firebase Rules prüfen: "+error.message);
     }
   });
 }
 bootDeutschA1();
+
+let reconnectInProgress=false;
+async function reconnectStudentData(){
+  if(!firebaseReady){if(navigator.onLine)window.location.reload();return;}
+  if(reconnectInProgress || currentUser?.role!=="student" || !canWriteStudentCloud(currentUser.id)) return;
+  reconnectInProgress=true;
+  try{
+    const uid=currentUser.id;
+    const profileSnap=await firebaseDb.ref(`${DEUTSCH_A1_PATH}/users/${uid}`).once("value");
+    const freshProfile=profileSnap.val();
+    if(!freshProfile || freshProfile.active===false || freshProfile._systemPlaceholder){
+      localStorage.removeItem(OFFLINE_STUDENT_CACHE_KEY);
+      await firebaseAuth.signOut();
+      currentUser=null;currentStudentProfile=null;currentStudentGroup=null;page="login";render();
+      setLoginMessage("Dieses Schülerkonto wurde nicht gefunden oder ist deaktiviert.");
+      return;
+    }
+    currentStudentProfile=freshProfile;
+    await syncOfflineChanges();
+    await loadDeutschA1Data();
+    await syncOfflineChanges();
+    startStudentActivityTracking();
+    showToast("رجع الاتصال وتزامن التقدم المحفوظ.");
+  }catch(error){console.warn("Reconnect sync will retry:",error);}
+  finally{reconnectInProgress=false;}
+}
+window.addEventListener("online",reconnectStudentData);
+window.addEventListener("focus",()=>{if(navigator.onLine)reconnectStudentData();});
 
 
 

@@ -1,27 +1,34 @@
 MERGE FRAGMENT ONLY — DO NOT REPLACE YOUR COMPLETE FIREBASE RULES
 
-Inside your existing rules object, merge the following child rules under
-"deutschA1". If "groups" or "taskProgress" already exists, merge only the
-new child rule instead of duplicating or replacing the existing node.
+The complete proposed rules are also included in firebase-database-rules.json.
+If merging into an existing production database, merge these child nodes under
+"deutschA1" and preserve any unrelated rules already in use.
 
 "groups": {
+  ".read": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true",
   "$groupId": {
-    "dailyTasks": {
-      ".read": "auth != null && (root.child('deutschA1/admins').child(auth.uid).val() === true || root.child('deutschA1/users').child(auth.uid).child('groupId').val() === $groupId)",
-      ".write": "auth != null && root.child('deutschA1/admins').child(auth.uid).val() === true"
-    }
+    ".read": "auth != null && (root.child('deutschA1').child('admins').child(auth.uid).val() === true || root.child('deutschA1').child('users').child(auth.uid).child('groupId').val() === $groupId)",
+    ".write": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true"
+  }
+},
+"courseProgress": {
+  ".read": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true",
+  "$uid": {
+    ".read": "auth != null && (auth.uid === $uid || root.child('deutschA1').child('admins').child(auth.uid).val() === true)",
+    ".write": "auth != null && auth.uid === $uid"
   }
 },
 "taskProgress": {
-  ".read": "auth != null && root.child('deutschA1/admins').child(auth.uid).val() === true",
+  ".read": "auth != null && root.child('deutschA1').child('admins').child(auth.uid).val() === true",
   "$uid": {
-    ".read": "auth != null && (auth.uid === $uid || root.child('deutschA1/admins').child(auth.uid).val() === true)",
-    ".write": "auth != null && (auth.uid === $uid || root.child('deutschA1/admins').child(auth.uid).val() === true)"
+    ".read": "auth != null && (auth.uid === $uid || root.child('deutschA1').child('admins').child(auth.uid).val() === true)",
+    ".write": "auth != null && (auth.uid === $uid || root.child('deutschA1').child('admins').child(auth.uid).val() === true)"
   }
 }
 
-Access intended by this fragment:
-- Admin: read all task progress, create/update/delete group tasks, and adjust
-  a student's completion state.
-- Student: read their own task progress, write only their own progress, and
-  read tasks for the group whose groupId is saved on their own profile.
+Access intent:
+- Admins can read all groups, course progress and task progress.
+- Students can read only the group assigned in their own profile.
+- Students can read and write only their own course/task progress.
+- Admins can also update task progress when managing a student's assignment.
+- Do not publish this rules file as a public data file; apply it in Firebase Console.

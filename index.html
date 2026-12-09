@@ -13,10 +13,30 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Deutsch A1">
 
+<style>
+#offline-tools{position:fixed;top:10px;left:10px;z-index:10050;max-width:min(290px,calc(100vw - 20px));font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;direction:rtl;color:#24324d}
+#offline-tools summary{list-style:none;cursor:pointer;border:1px solid #dce4f2;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(28,45,78,.12);padding:9px 13px;font-size:12px;font-weight:850}
+#offline-tools summary::-webkit-details-marker{display:none}
+#offline-tools .offline-panel{margin-top:7px;padding:12px;border:1px solid #dce4f2;border-radius:14px;background:rgba(255,255,255,.98);box-shadow:0 8px 25px rgba(28,45,78,.14);font-size:12px}
+#offline-tools button{width:100%;border:0;border-radius:10px;padding:10px;background:#354fc7;color:white;font:inherit;font-weight:850;cursor:pointer}
+#offline-tools button:disabled{opacity:.5;cursor:not-allowed}
+#offline-tools progress{width:100%;height:9px;margin-top:9px;accent-color:#354fc7}
+#offline-tools .offline-status{display:block;margin-top:7px;line-height:1.6;color:#64728a}
+@media(max-width:600px){#offline-tools{top:7px;left:7px;max-width:230px}#offline-tools summary{font-size:11px;padding:8px 10px}}
+</style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<details id="offline-tools" hidden>
+  <summary id="offline-summary">⬇️ تجهيز التطبيق للعمل دون إنترنت</summary>
+  <div class="offline-panel">
+    <p style="margin:0 0 8px">نزّل الدروس والاختبارات والصور والصوتيات على هذا الجهاز. الحجم التقريبي 123 MB.</p>
+    <button type="button" id="offline-download-btn">تحميل المحتوى Offline</button>
+    <progress id="offline-progress" value="0" max="100" hidden></progress>
+    <small id="offline-status" class="offline-status" aria-live="polite">خاصك تكون متصل بالإنترنت أثناء التحميل.</small>
+  </div>
+</details>
 <div id="podcastWordOverlay" class="podcast-word-overlay" aria-hidden="true">
   <div class="podcast-word-modal" role="dialog" aria-modal="true" aria-labelledby="podcastWordModalTitle">
     <div class="podcast-word-modal-head">
@@ -38,21 +58,72 @@
 
 <script>
 (function () {
-    if (!("serviceWorker" in navigator)) return;
+  if (!("serviceWorker" in navigator)) return;
+  var secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  if (!secure) return;
 
-    var secure = location.protocol === "https:" ||
-                 location.hostname === "localhost" ||
-                 location.hostname === "127.0.0.1";
+  window.addEventListener("load", async function () {
+    var panel = document.getElementById("offline-tools");
+    var button = document.getElementById("offline-download-btn");
+    var summary = document.getElementById("offline-summary");
+    var status = document.getElementById("offline-status");
+    var progress = document.getElementById("offline-progress");
+    var registration;
+    try {
+      registration = await navigator.serviceWorker.register("./service-worker.js", { scope: "./" });
+      await navigator.serviceWorker.ready;
+      panel.hidden = false;
+    } catch (error) {
+      console.warn("Deutsch A1 PWA registration failed:", error);
+      return;
+    }
 
-    if (!secure) return;
+    function worker() { return registration.active || navigator.serviceWorker.controller || registration.waiting; }
+    function send(message) { var active = worker(); if (active) active.postMessage(message); }
+    function mb(bytes) { return (Number(bytes || 0) / 1048576).toFixed(1) + " MB"; }
 
-    window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./service-worker.js", {
-            scope: "./"
-        }).catch(function (error) {
-            console.warn("Deutsch A1 PWA registration failed:", error);
-        });
+    navigator.serviceWorker.addEventListener("message", function (event) {
+      var data = event.data || {};
+      if (data.type === "DEUTSCH_A1_OFFLINE_STATUS" && data.status) {
+        var saved = data.status;
+        if (saved.complete) {
+          summary.textContent = "✓ المحتوى جاهز للعمل دون إنترنت";
+          status.textContent = saved.done + " ملف محفوظ · " + mb(saved.totalBytes);
+          progress.hidden = false; progress.value = 100;
+        } else if (saved.done) {
+          status.textContent = saved.done + "/" + saved.total + " ملف · تعذر حفظ " + saved.failedCount + " ملف. اضغط للتكملة.";
+        }
+      }
+      if (data.type === "DEUTSCH_A1_OFFLINE_PROGRESS") {
+        if (data.started) { progress.hidden = false; progress.value = 0; button.disabled = true; button.textContent = "جاري التحميل…"; }
+        if (Number(data.total) > 0) {
+          progress.value = Math.round((Number(data.done || 0) / Number(data.total)) * 100);
+          status.textContent = data.done + "/" + data.total + " ملف · " + (data.failed || 0) + " أخطاء" + (data.current ? " · " + data.current.split("/").pop() : "");
+        }
+        if (data.finished) {
+          button.disabled = false;
+          button.textContent = data.complete ? "تحديث ملفات Offline" : "إعادة محاولة الملفات الناقصة";
+          summary.textContent = data.complete ? "✓ المحتوى جاهز للعمل دون إنترنت" : "⚠️ اكتمل التحميل جزئياً";
+          progress.value = data.total ? Math.round((data.done / data.total) * 100) : 0;
+          status.textContent = data.done + "/" + data.total + " ملف · " + (data.failedCount || 0) + " أخطاء · " + mb(data.totalBytes);
+          if (data.error) status.textContent = data.error;
+        }
+      }
     });
+
+    button.addEventListener("click", function () {
+      if (!navigator.onLine) { status.textContent = "اتصل بالإنترنت أولاً ثم أعد المحاولة."; return; }
+      var active = worker();
+      if (!active) { status.textContent = "التطبيق مازال كيجهز التخزين. أعد المحاولة بعد لحظات."; return; }
+      button.disabled = true;
+      button.textContent = "جاري التحضير…";
+      send({ type: "DEUTSCH_A1_CACHE_OFFLINE_CONTENT" });
+    });
+
+    send({ type: "DEUTSCH_A1_GET_OFFLINE_STATUS" });
+    window.addEventListener("offline", function () { status.textContent = "أنت غير متصل. الملفات المحفوظة مسبقاً تبقى متاحة."; });
+    window.addEventListener("online", function () { if (button.disabled) return; status.textContent = "الاتصال متوفر. يمكنك تحميل أو تحديث المحتوى."; });
+  });
 })();
 </script>
 
