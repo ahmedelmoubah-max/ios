@@ -1,0 +1,81 @@
+Deutsch Platform — V53 Daily Tasks Patch
+========================================
+
+FILES TO REPLACE
+----------------
+Copy these files into the existing project, keeping the same paths:
+- index.html
+- js/app.js
+- css/style.css
+
+Do not replace or delete assets/, pages/, audio/, js/supabase-config.js,
+js/test-page-routes.js, js/lesson-vocabulary-images.js, or Firebase/Supabase
+configuration files. This is a patch, not a full project export.
+
+WHAT CHANGED
+------------
+1. Added an Admin sidebar page: المهام اليومية / Aufgabenverwaltung.
+2. Tasks are configured separately for each group. The Admin chooses the
+   group, then creates a task for the whole group or selected students only.
+3. Task stages cover:
+   - Kurs (lesson/course)
+   - Wortschatz (vocabulary)
+   - Grammatik (grammar)
+   - Teste (lesson tests)
+   - Training Prüfung: Lesen, Schreiben, Hören, Mündlich
+   - Prüfungen (exam models)
+   - Aufgabe (a general/custom task)
+4. Admin can set the task title, instructions, lesson number, expected minutes,
+   start date, deadline, one-time or daily-in-period schedule, priority, content
+   path/URL, and published/draft state.
+5. The student home page shows only published tasks assigned to that student
+   and active for the current date. A student can start a task and mark it done.
+6. Daily repeating tasks have separate completion records for each date.
+7. Admin can inspect each student's status, mark a task complete, or reopen it.
+   Completion status is refreshed live when Firebase rules permit reading it.
+8. Group rows now show the number of published tasks and have a shortcut to
+   open that group's task planner.
+9. Admin backups now include task-progress data; deleting a student also removes
+   that student's task-progress node.
+
+FIREBASE DATA PATHS
+-------------------
+Task definitions:
+  deutschA1/groups/{groupId}/dailyTasks/{taskId}
+
+Student completion records:
+  deutschA1/taskProgress/{studentUid}/{taskId}
+
+For daily repeating tasks, the progress key is taskId_YYYY-MM-DD so that the
+student can complete the task again on the next day.
+
+FIREBASE RULES
+--------------
+The app does not replace your existing Firebase rules. The current project
+identifies admins at deutschA1/admins/{uid} = true and stores each student's
+groupId at deutschA1/users/{uid}/groupId.
+
+If your current rules already allow the following access, no change is needed.
+Otherwise merge the corresponding child rules from FIREBASE_RULES_MERGE.txt
+into your existing rules. Do not replace your complete rules file with that
+fragment. Keep all existing rules for users, groups, results, competitions,
+and other app data.
+
+NOTES
+-----
+- Group task definitions are stored under the existing Firebase group node.
+- Students without a group keep the existing local/demo daily-task behavior.
+- For B1/B2 and any custom reading/exam resource, enter the exact pages/ path
+  or HTTPS URL in the task's content-path field. If left blank, the app opens
+  the matching built-in course/test/training area where one exists.
+- If a student can see a task but cannot save completion, the taskProgress
+  write rule is missing or too restrictive. The login flow is not blocked by
+  missing taskProgress read permissions; the app logs a warning instead.
+
+VALIDATION
+----------
+- JavaScript syntax checked with node --check.
+- CSS parsed with zero stylesheet syntax errors.
+- index.html parsed successfully.
+- Admin task manager rendered in a mock-data smoke test.
+- Student task visibility/date/target filter passed a mock-data smoke test.

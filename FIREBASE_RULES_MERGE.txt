@@ -1,0 +1,27 @@
+MERGE FRAGMENT ONLY — DO NOT REPLACE YOUR COMPLETE FIREBASE RULES
+
+Inside your existing rules object, merge the following child rules under
+"deutschA1". If "groups" or "taskProgress" already exists, merge only the
+new child rule instead of duplicating or replacing the existing node.
+
+"groups": {
+  "$groupId": {
+    "dailyTasks": {
+      ".read": "auth != null && (root.child('deutschA1/admins').child(auth.uid).val() === true || root.child('deutschA1/users').child(auth.uid).child('groupId').val() === $groupId)",
+      ".write": "auth != null && root.child('deutschA1/admins').child(auth.uid).val() === true"
+    }
+  }
+},
+"taskProgress": {
+  ".read": "auth != null && root.child('deutschA1/admins').child(auth.uid).val() === true",
+  "$uid": {
+    ".read": "auth != null && (auth.uid === $uid || root.child('deutschA1/admins').child(auth.uid).val() === true)",
+    ".write": "auth != null && (auth.uid === $uid || root.child('deutschA1/admins').child(auth.uid).val() === true)"
+  }
+}
+
+Access intended by this fragment:
+- Admin: read all task progress, create/update/delete group tasks, and adjust
+  a student's completion state.
+- Student: read their own task progress, write only their own progress, and
+  read tasks for the group whose groupId is saved on their own profile.
