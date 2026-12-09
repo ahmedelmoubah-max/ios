@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf5ff">
+<title>Die Zeit und die Uhrzeit — Vokabeln und Sätze | A1</title>
+<style>
+:root{--ink:#163b66;--muted:#67809a;--blue:#087bd4;--border:#d3e5f5;--accent:#f4a52c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(130deg,#eaf5ff,#fcfcff 54%,#fff8ed)}
+button{font-family:inherit}
+.shell{width:min(1060px,calc(100% - 24px));margin:18px auto 32px}
+.top{display:flex;direction:ltr;justify-content:flex-start;align-items:center;gap:18px;margin-bottom:14px;text-align:left}
+.lesson-kicker{font-size:13px;color:#477da9;font-weight:700;margin-bottom:5px}
+h1{font-size:clamp(22px,3vw,31px);margin:0;line-height:1.4;color:#164379;direction:ltr;unicode-bidi:isolate}
+.note-top{max-width:335px;background:white;border:1px solid var(--border);border-radius:14px;padding:12px 15px;font-size:13px;line-height:1.7;color:#637d97}
+.deck{background:#fff;border:1px solid var(--border);border-radius:24px;padding:17px;box-shadow:0 15px 45px #16508d13}
+.section-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:13px}
+.section-heading{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:clamp(18px,2.3vw,25px);color:#1a497b;line-height:1.5}
+.section-heading .section-de{direction:ltr}
+.section-heading .section-ar{font-size:.73em;font-weight:600;color:#6582a3}
+.counter{direction:ltr;white-space:nowrap;border-radius:100px;background:#eaf4fc;border:1px solid #d4e9f7;padding:6px 13px;font-weight:700;color:#49759c;font-size:13px}
+.viewport{min-height:320px;background:linear-gradient(145deg,#fff,#f5faff);border:1px solid #e5eff8;border-radius:20px;padding:16px;outline-offset:3px;touch-action:pan-y}
+.slide{display:none;animation:fadein .24s ease}
+.slide.active{display:block}
+@keyframes fadein{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.slide-head{direction:ltr;display:flex;align-items:center;gap:8px;margin-bottom:14px;font-weight:800;color:var(--accent)}
+.slide-head::before{content:'';width:7px;height:24px;border-radius:6px;background:var(--accent)}
+.cards{direction:ltr;display:grid;gap:12px}
+.city-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.transport-grid,.adj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.item{direction:ltr;min-width:0;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;gap:3px;position:relative;border:1px solid #dbe8f5;background:#fff;border-radius:15px;padding:10px 7px 12px;cursor:pointer;color:var(--ink);box-shadow:0 3px 11px #093f7d0b;transition:box-shadow .14s,border-color .14s,transform .14s}
+.item:hover{border-color:var(--accent);box-shadow:0 7px 18px #1c548c20;transform:translateY(-2px)}
+.item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.item img{height:76px;width:100%;max-width:180px;object-fit:contain;display:block;margin-bottom:4px;pointer-events:none}
+.item .de-label{font-weight:800;line-height:1.28;font-size:clamp(14px,1.8vw,20px);color:#173775;white-space:normal;overflow-wrap:normal;text-align:center;direction:ltr;hyphens:none}
+.item .ar-label{font-weight:700;font-size:clamp(12px,1.5vw,16px);line-height:1.45;text-align:center;direction:rtl;color:#236097}
+.item .speaker{position:absolute;top:7px;right:8px;font-size:12px;color:#7391ae}
+.city-grid .item{min-height:143px}
+.city-grid .item img{height:81px}
+.transport-grid .item{min-height:165px}
+.transport-grid .item img{height:95px}
+.adj-grid .item{min-height:137px}
+.adj-grid .item img{height:72px}
+.home-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;direction:ltr}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.room.item{min-height:194px;padding-top:8px}
+.room.item img{height:116px;max-width:100%;width:100%;object-fit:cover;border-radius:9px;object-position:center}
+.home-words{display:grid;grid-template-columns:1fr;gap:8px}
+.home-word.item{min-height:63px;padding:5px 11px;flex-direction:row;justify-content:flex-start;gap:11px;text-align:left}
+.home-word.item img{width:50px;min-width:50px;height:48px;max-width:50px;margin:0;object-fit:contain}
+.home-word .label-stack{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.home-word .de-label{font-size:17px;text-align:left}
+.home-word .ar-label{font-size:14px;text-align:right}
+.home-word .speaker{top:5px;right:7px}
+.verbs-list{grid-template-columns:1fr;gap:8px;max-width:790px;margin:0 auto}
+.verb.item{flex-direction:row;justify-content:flex-start;gap:14px;min-height:58px;padding:7px 18px;text-align:left;background:linear-gradient(90deg,#f9fffc,#e8f9f2);border-color:#cdeadd}
+.verb.item img{height:44px;width:60px;min-width:60px;margin:0}
+.verb .de-label{flex:1;text-align:left;font-size:18px}
+.verb .ar-label{text-align:right;font-size:16px;min-width:115px}
+.sentences-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sentence.item{flex-direction:row;justify-content:flex-start;gap:12px;min-height:85px;padding:10px 13px;text-align:left;background:linear-gradient(100deg,#fff,#f0f9ff)}
+.sentence.item img{width:55px;min-width:55px;height:54px;max-width:55px;margin:0}
+.sentence .label-stack{min-width:0;flex:1;display:flex;align-items:flex-start;flex-direction:column;gap:5px}
+.sentence .de-label{font-size:17px;text-align:left}
+.sentence .ar-label{font-size:15px;text-align:right}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;direction:ltr;margin:14px 0 6px}
+.nav{border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;padding:11px 17px;font-weight:800;min-width:104px;font-size:14px}
+.nav:hover:not(:disabled){background:#066ab8}
+.nav:disabled{background:#dce7f0;color:#7f97ac;cursor:default}
+.dots{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:99px;border:0;background:#c6d9e8;padding:0;cursor:pointer}
+.dot[aria-current=step]{width:25px;background:var(--accent)}
+.tabs{display:flex;gap:9px;overflow-x:auto;direction:ltr;padding:12px 1px 4px;scrollbar-width:thin}
+.tab{flex:none;border:1px solid #cce0f2;background:#f9fcff;border-radius:12px;padding:9px 13px;font-size:13px;color:#29537a;font-weight:700;cursor:pointer;direction:rtl}
+.tab span{display:block;direction:ltr;font-size:11px;font-weight:600;color:#6788a8;margin-top:2px}
+.tab[aria-selected=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#fffaf1}
+.modal-bg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#061d3b99;z-index:20;padding:14px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:20px;width:min(510px,100%);overflow:hidden;box-shadow:0 24px 74px #07182d55}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;background:linear-gradient(120deg,#0b8de4,#1952ab);color:white;font-weight:700}
+.modal-header button{background:#ffffff30;color:white;border:0;border-radius:8px;height:35px;width:35px;font-size:25px;cursor:pointer}
+.modal-content{padding:20px}
+.modal-de{font-size:27px;font-weight:800;color:#153e7c;line-height:1.5;direction:ltr;text-align:left;margin:0 0 9px}
+.modal-ar{font-size:23px;color:#20533c;line-height:1.7;direction:rtl;margin:0 0 15px}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap}
+.modal-actions button{flex:1;min-width:155px;border:0;border-radius:12px;padding:12px 13px;font-size:14px;font-weight:700;cursor:pointer;background:#087bd4;color:#fff}
+.modal-actions button+button{background:#ecf6ff;color:#1159a5;border:1px solid #d0e5f8}
+.tip{font-size:12px;color:#6c849e;line-height:1.6;margin:13px 0 0}
+@media(max-width:790px){.home-layout{grid-template-columns:1fr}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.home-words{grid-template-columns:repeat(2,minmax(0,1fr))}.city-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.shell{width:calc(100% - 12px);margin:7px auto}.top{display:block;padding:3px 8px}.note-top{padding:4px 0;border:0;background:transparent;margin-top:3px;max-width:none}.deck{padding:10px;border-radius:17px}.viewport{padding:8px;border-radius:12px;min-height:230px}.cards{gap:8px}.city-grid,.transport-grid,.adj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.city-grid .item{min-height:136px}.city-grid .item img{height:73px}.transport-grid .item{min-height:147px}.transport-grid .item img{height:75px}.home-words{grid-template-columns:1fr}.room.item{min-height:156px}.room.item img{height:97px}.item .de-label{font-size:15px}.item .ar-label{font-size:13px}.verb.item{padding:7px;gap:7px}.verb.item img{width:43px;min-width:43px;height:36px}.verb .de-label{font-size:14px}.verb .ar-label{font-size:13px;min-width:77px}.sentence.item .de-label{font-size:16px}.sentences-grid{grid-template-columns:1fr}.sentence.item{min-height:71px}.nav{min-width:85px;padding:10px 9px;font-size:12px}.section-heading{font-size:18px}.modal-de{font-size:23px}.modal-ar{font-size:20px}}
+@media(max-width:360px){.rooms{grid-template-columns:1fr}.city-grid .item img{height:61px}.item .de-label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.slide{animation:none}.item{transition:none}}
+
+/* Interactive exercises between lesson slides */
+.quiz-panel{margin-top:14px;border-radius:20px;border:1px solid #cddff2;background:#fff;padding:17px;box-shadow:0 8px 24px #0e548214}
+.quiz-panel[hidden]{display:none!important}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:10px}
+.quiz-heading{font-size:20px;font-weight:800;color:#144777}
+.quiz-counter{background:#eaf3ff;border-radius:40px;padding:7px 12px;color:#205787;font-weight:700;direction:ltr}
+.quiz-track{height:9px;background:#e5eef7;border-radius:30px;overflow:hidden;margin-bottom:17px}
+.quiz-track>div{height:100%;width:0;background:linear-gradient(90deg,#1d9cd5,#2cb27b);transition:width .25s}
+.quiz-question{font-size:clamp(18px,2.5vw,23px);font-weight:800;margin:10px 0 16px;line-height:1.7;text-align:center}
+.quiz-target{font-size:clamp(23px,3.5vw,31px);font-weight:900;color:#1456a0;direction:ltr;text-align:center;margin:12px auto;max-width:100%;overflow-wrap:anywhere}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px auto;max-width:820px}
+.quiz-option{background:#f8fbff;border:2px solid #d7e6f4;border-radius:13px;padding:14px 10px;min-height:66px;cursor:pointer;color:#173f6b;font-size:17px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.quiz-option:hover:not(:disabled){border-color:#3f94d4;background:#ebf6ff}
+.quiz-option.correct{border-color:#16a66a;background:#e4f9ee;color:#07633c}
+.quiz-option.wrong{border-color:#de5b5b;background:#fff0f0;color:#9a3030}
+.quiz-option:disabled{cursor:default}
+.quiz-feedback{border-radius:12px;padding:11px 15px;font-size:16px;font-weight:700;line-height:1.6;margin-top:12px}
+.quiz-feedback.ok{background:#e7f8ef;color:#075f3e}
+.quiz-feedback.no{background:#fff1ec;color:#983e27}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px}
+.quiz-go{border:0;background:#087bd4;color:#fff;border-radius:12px;padding:12px 20px;font-weight:800;font-size:16px;cursor:pointer}
+.quiz-go:disabled{opacity:.45;cursor:not-allowed}
+.quiz-secondary{border:1px solid #c9dbed;background:white;color:#285d88;border-radius:12px;padding:10px 13px;font-weight:700;cursor:pointer}
+.quiz-picture{width:min(190px,80%);height:135px;object-fit:contain;display:block;margin:8px auto;background:#fff;border:1px solid #e0ebf5;border-radius:14px;padding:7px}
+.quiz-sound{display:block;margin:15px auto;background:#e8f4ff;border:1px solid #add3f2;border-radius:12px;padding:13px 22px;color:#115b9c;font-weight:800;font-size:17px;cursor:pointer}
+.quiz-result{text-align:center;padding:20px 5px}
+.quiz-result h3{font-size:26px;color:#14518c;margin:0 0 12px}
+.quiz-result strong{font-size:35px;color:#16855c}
+.quiz-result p{line-height:1.8}
+.quiz-stage-note{font-size:14px;color:#587994;line-height:1.7}
+@media(max-width:600px){.quiz-options{grid-template-columns:1fr}.quiz-panel{padding:12px}.quiz-option{font-size:16px;min-height:56px}}
+
+/* Ten varied exercises per stage */
+.quiz-panel{padding:clamp(12px,2.3vw,24px)}
+.quiz-head{margin-bottom:13px}
+.quiz-kind{display:inline-flex;align-items:center;gap:7px;border:1px solid #cce1f4;background:#f4faff;padding:7px 12px;border-radius:99px;font-weight:800;font-size:14px;color:#1d6196}
+.quiz-counter{font-size:14px}
+.quiz-instruction{text-align:center;font-weight:800;color:#164777;line-height:1.75;font-size:clamp(17px,2.7vw,22px);margin:12px auto 6px}
+.quiz-hint{display:block;text-align:center;color:#426f99;font-size:15px;line-height:1.6;margin:0 auto 12px}
+.quiz-target{direction:ltr;font-weight:900;font-size:clamp(23px,3.7vw,32px);color:#123f85;background:#f0f7ff;border:1px solid #d7e9f8;padding:14px 18px;border-radius:15px;max-width:640px;margin:13px auto;text-align:center;line-height:1.6}
+.quiz-target.ar-prompt{direction:rtl;color:#196547;background:#f1fbf5;border-color:#d4efe0}
+.quiz-options{max-width:730px;direction:rtl}
+.quiz-option{direction:auto}
+.quiz-tiles{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;direction:ltr;max-width:810px;margin:14px auto}
+.quiz-tile{min-width:47px;min-height:51px;border-radius:11px;border:2px solid #afd2ef;background:#fff;color:#154d82;cursor:pointer;padding:7px 12px;font-size:clamp(17px,2vw,20px);font-weight:800;box-shadow:0 3px 0 #dae9f6;line-height:1.3}
+.quiz-tile:hover:not(:disabled),.quiz-tile:focus-visible{background:#e7f4ff;border-color:#3a91cd}
+.quiz-tile:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.quiz-constructed{min-height:68px;max-width:810px;margin:14px auto 6px;padding:10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr;border-radius:14px;border:2px dashed #b7d0e7;background:#f7fbff}
+.quiz-placeholder{color:#6b89a1;font-size:14px;direction:rtl}
+.quiz-picked{background:#daf2ff;border-color:#519ed7;box-shadow:none}
+.quiz-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:15px auto}
+.quiz-check{border:0;border-radius:12px;padding:12px 24px;background:#087bd4;color:white;cursor:pointer;font-weight:800;font-size:16px}
+.quiz-check:disabled{background:#b5cddd;cursor:not-allowed}
+.quiz-reset{border:1px solid #c6daec;border-radius:12px;padding:10px 17px;background:white;color:#285c84;cursor:pointer;font-weight:700;font-size:15px}
+.quiz-input{display:block;margin:16px auto 8px;max-width:510px;width:100%;border:2px solid #bbd6ed;border-radius:13px;line-height:1.6;text-align:left;direction:ltr;padding:12px 17px;color:#183f69;background:#fff;font-size:19px;font-weight:700}
+.quiz-input:focus{outline:3px solid #b4e3ff;outline-offset:1px;border-color:#168ac9}
+.quiz-audio{display:flex;align-items:center;justify-content:center;min-height:102px}
+.quiz-sound{margin:10px auto;background:#e8f5ff;color:#155c9e;border:2px solid #a9d5f3;box-shadow:0 4px 0 #d5eaf9;font-size:18px}
+.quiz-sound:hover{background:#d7eefe}
+.quiz-feedback{max-width:810px;margin:13px auto 0;text-align:center;line-height:1.8;overflow-wrap:anywhere}
+.quiz-feedback .correct-answer{display:block;direction:ltr;margin-top:3px;font-size:18px;color:#133f7c}
+.quiz-foot{border-top:1px solid #e4edf6;padding-top:13px;margin-top:18px}
+.quiz-result{max-width:650px;margin:auto}
+.quiz-result .quiz-kind{margin:0 auto 15px}
+@media(max-width:600px){.quiz-tiles{gap:6px}.quiz-tile{min-width:39px;min-height:43px;padding:7px 9px;font-size:16px}.quiz-constructed{min-height:61px}.quiz-input{font-size:17px}.quiz-go{padding:11px 12px;font-size:14px}}
+
+/* Replace section 2 & 5 image layouts with the user's newly supplied flashcards. */
+.home-layout{display:block}
+.home-layout .rooms,.home-layout .home-words{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+}
+.home-layout .home-words{margin-top:12px}
+.home-layout .room.item,.home-layout .home-word.item{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  text-align:center;gap:4px;min-height:0;padding:9px 9px 13px;
+  background:#fff;border:1px solid #b9d6f7;border-radius:18px;
+  box-shadow:0 5px 16px #134c8520
+}
+.home-layout .room.item img,.home-layout .home-word.item img{
+  width:100%;max-width:none;min-width:0;height:174px;display:block;
+  object-fit:cover;object-position:center;margin:0 0 3px;border-radius:12px
+}
+.home-layout .home-word .label-stack{
+  flex:unset;align-items:center;text-align:center;gap:3px;width:100%
+}
+.home-layout .home-word .de-label,.home-layout .room .de-label{font-size:clamp(17px,2.2vw,23px);text-align:center}
+.home-layout .home-word .ar-label,.home-layout .room .ar-label{font-size:clamp(14px,1.65vw,17px);text-align:center}
+.home-layout .room.item .speaker,.home-layout .home-word.item .speaker{
+  top:15px;right:15px;background:#ffffffd9;border-radius:20px;padding:2px 5px
+}
+.adj-grid .item{padding:9px 9px 14px;min-height:0;border-color:#b9d6f7;border-radius:18px;box-shadow:0 5px 16px #134c8520}
+.adj-grid .item img{width:100%;max-width:none;height:176px;object-fit:cover;border-radius:12px;margin-bottom:4px}
+.adj-grid .de-label{font-size:clamp(19px,2.3vw,25px)}
+.adj-grid .ar-label{font-size:clamp(15px,1.7vw,18px)}
+.adj-grid .speaker{top:15px;right:15px;background:#ffffffd9;border-radius:20px;padding:2px 5px}
+@media(max-width:790px){
+ .home-layout .rooms,.home-layout .home-words{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-layout .room.item img,.home-layout .home-word.item img{height:150px}
+ .adj-grid .item img{height:140px}
+}
+@media(max-width:560px){
+ .home-layout .rooms,.home-layout .home-words{gap:8px}
+ .home-layout .home-words{margin-top:8px}
+ .home-layout .room.item,.home-layout .home-word.item{padding:5px 5px 9px;border-radius:13px}
+ .home-layout .room.item img,.home-layout .home-word.item img{height:105px;border-radius:9px}
+ .home-layout .home-word .de-label,.home-layout .room .de-label{font-size:clamp(13px,3.6vw,17px)}
+ .home-layout .home-word .ar-label,.home-layout .room .ar-label{font-size:clamp(12px,3vw,14px)}
+ .adj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .adj-grid .item{padding:6px 6px 11px;border-radius:13px}
+ .adj-grid .item img{height:122px;border-radius:8px}
+ .adj-grid .de-label{font-size:18px}
+ .adj-grid .ar-label{font-size:14px}
+ .adj-grid .speaker,.home-layout .room.item .speaker,.home-layout .home-word.item .speaker{top:7px;right:7px}
+}
+@media(max-width:360px){.home-layout .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Updated vocabulary photos from the three user-supplied posters */
+.city-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.city-grid .item{padding:8px 8px 13px;min-height:192px;overflow:hidden}
+.city-grid .item img{width:100%;max-width:none;height:139px;object-fit:cover;border-radius:11px;margin-bottom:5px;}
+.city-grid .item:last-child{grid-column:2}
+.verb.item{min-height:92px;gap:15px;padding:7px 14px}
+.verb.item img{width:124px;max-width:124px;min-width:124px;height:76px;object-fit:cover;border-radius:11px}
+.verb .de-label{line-height:1.4}
+.sentence.item{min-height:126px;gap:14px;padding:9px 11px}
+.sentence.item img{width:158px;max-width:158px;min-width:158px;height:104px;object-fit:cover;border-radius:12px}
+.sentence.item .de-label{font-size:17px;line-height:1.4}
+.sentence.item .ar-label{line-height:1.5}
+@media(max-width:790px){
+ .city-grid .item img{height:118px}
+ .city-grid .item{min-height:173px}
+ .verb.item img{width:96px;max-width:96px;min-width:96px;height:70px}
+ .sentence.item img{width:115px;max-width:115px;min-width:115px;height:86px}
+}
+@media(max-width:560px){
+ .city-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .city-grid .item{min-height:148px;padding:6px 5px 10px}
+ .city-grid .item img{height:89px;border-radius:8px}
+ .city-grid .item:last-child{grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
+ .verb.item{min-height:78px;padding:7px 8px;gap:8px}
+ .verb.item img{width:74px;max-width:74px;min-width:74px;height:59px;border-radius:8px}
+ .verb .de-label{font-size:14px}
+ .verb .ar-label{min-width:68px;font-size:13px}
+ .sentence.item{min-height:98px;padding:6px 8px;gap:10px}
+ .sentence.item img{width:112px;max-width:112px;min-width:112px;height:83px;border-radius:9px}
+ .sentence.item .de-label{font-size:15px}
+ .sentence.item .ar-label{font-size:13px}
+}
+@media(max-width:360px){
+ .city-grid .item img{height:75px}
+ .verb.item img{width:58px;min-width:58px;max-width:58px;height:50px}
+ .sentence.item img{width:88px;min-width:88px;max-width:88px;height:70px}
+}
+
+/* شريط التنقل ثابت في أعلى بطاقة الدرس، قبل المحتوى */
+.deck>.tabs{position:sticky;top:0;z-index:10;align-items:center;gap:9px;padding:8px 4px 13px;margin:0 0 15px;background:#fff;border-bottom:1px solid #e4edf7;scroll-padding-inline:8px}
+.deck>.tabs .tab{white-space:nowrap;min-height:49px}
+@media(max-width:560px){.deck>.tabs{padding:6px 2px 10px;margin-bottom:12px}.deck>.tabs .tab{padding:8px 10px;font-size:12px}}
+
+/* Accurate horizontal centering of the 6 slide position dots. */
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;direction:ltr;column-gap:10px}
+.controls #prev{grid-column:1;grid-row:1;justify-self:start}
+.controls #dots{grid-column:2;grid-row:1;justify-self:center}
+.controls #next{grid-column:3;grid-row:1;justify-self:end}
+/* During exercises, only the Next Question button is available. */
+.controls.quiz-active{display:none}
+.quiz-foot.quiz-foot--question{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;direction:ltr}
+.quiz-foot--question .quiz-go{grid-column:2;grid-row:1;justify-self:end}
+.quiz-foot--question .quiz-stage-note{grid-column:1 / -1;grid-row:2;text-align:center;justify-self:center}
+@media(max-width:560px){.controls{column-gap:5px}.controls .nav{min-width:0;padding:10px 8px}.controls .dots{gap:5px}.controls .dot{width:9px;height:9px}.controls .dot[aria-current=step]{width:23px}.quiz-foot--question .quiz-go{font-size:13px;padding:10px 9px}}
+
+/* Final header: remove redundant lesson number and center the title on all screens */
+.top { display:flex!important; align-items:center!important; justify-content:center!important; text-align:center!important; direction:ltr; }
+.top h1 { text-align:center!important; margin:0 auto; max-width:100%; }
+
+/* Compact, slim navigation tabs – preserve the active tab and horizontal scrolling */
+.deck>.tabs{
+  gap:6px;
+  padding:5px 2px 7px;
+  margin:0 0 10px;
+  align-items:center;
+  min-height:0;
+  border-bottom:1px solid #edf3f9;
+  scroll-padding-inline:4px;
+}
+.deck>.tabs .tab{
+  min-height:35px;
+  padding:4px 10px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+  box-shadow:none;
+}
+.deck>.tabs .tab span{
+  font-size:10px;
+  line-height:1.18;
+  margin-top:1px;
+}
+.deck>.tabs .tab[aria-selected=true]{
+  border-color:#eea039;
+  background:#fff8ee;
+  box-shadow:inset 0 0 0 1px #f7bf6c;
+}
+.deck>.tabs .tab:focus-visible{outline:2px solid #087bd4;outline-offset:2px}
+@media(max-width:560px){
+  .deck>.tabs{gap:5px;padding:4px 1px 6px;margin-bottom:8px}
+  .deck>.tabs .tab{min-height:33px;padding:4px 8px;font-size:10.5px;border-radius:8px}
+  .deck>.tabs .tab span{font-size:9px}
+}
+</style>
+<style id="deutschAllCoursesFullscreenV8">
+html,body{width:100%;min-height:100%;max-width:none!important}
+body{margin:0!important}
+.shell{width:calc(100% - 24px)!important;max-width:none!important;margin:10px auto 24px!important}
+.shell>.deck{max-width:none!important}
+.a2-course-page{width:calc(100% - 24px)!important;max-width:none!important;margin:10px auto 24px!important}
+#deutschLessonInternalExit{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ flex:0 0 auto;min-height:39px;padding:8px 13px;border:1px solid #efc9c9;
+ border-radius:12px;background:#fff8f8;color:#a12c36;font:700 13px Tahoma,Arial,sans-serif;
+ box-shadow:0 3px 10px #9d33330a;cursor:pointer;direction:rtl}
+#deutschLessonInternalExit:hover{background:#ffebed;border-color:#e5a4a9}
+#deutschLessonInternalExit:focus-visible{outline:3px solid #efac4e;outline-offset:2px}
+@media(max-width:700px){.shell,.a2-course-page{width:calc(100% - 12px)!important;margin:6px auto 16px!important}
+ #deutschLessonInternalExit{font-size:12px;padding:7px 8px}}
+</style>
+
+<style id="sichVorstellenDialogueLines">
+.dialogue-lines{display:block;width:100%;line-height:1.4}
+.dialogue-line{display:block;white-space:normal;overflow-wrap:anywhere}
+.dialogue-line.answer{color:#c31975;margin-top:4px}
+.dialogue-lines.ar .dialogue-line.question{color:#236097}
+.dialogue-lines.ar .dialogue-line.answer{color:#b51c70}
+.modal-de,.modal-ar{white-space:pre-line}
+</style>
+
+
+<style id="sichVorstellenExpandedContent">
+.slide-content{display:flex;flex-direction:column;gap:13px;direction:ltr}
+.study-block{padding:13px;border:1px solid #e0ebf6;border-radius:17px;background:linear-gradient(145deg,#fff,#f8fbff)}
+.study-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 11px;padding-left:2px;font-size:clamp(17px,2vw,21px);font-weight:800;color:#17477b;line-height:1.45}
+.study-title::before{content:'';width:6px;height:22px;border-radius:8px;background:#ef3d91;flex:none}
+.study-title-de{direction:ltr}
+.study-title-ar{direction:rtl;font-size:.78em;color:#6682a0;font-weight:700}
+.study-grid{display:grid;gap:9px}
+.vocab-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.study-word.item{min-height:103px;padding:8px 6px 9px;gap:4px;justify-content:center}
+.study-mark{display:block;font-size:24px;line-height:1.1;margin-bottom:3px}
+.study-word .label-stack{display:flex;align-items:center;flex-direction:column;gap:4px;min-width:0;width:100%}
+.study-word .de-label{font-size:15px;text-align:center;overflow-wrap:anywhere}
+.study-word .ar-label{font-size:13px;text-align:center}
+.study-sentence-grid,.dialogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.study-sentence.item{min-height:75px;padding:9px 12px;gap:10px;align-items:center}
+.study-sentence-mark{font-size:23px;flex:none}
+.study-sentence .label-stack{display:flex;align-items:flex-start;flex-direction:column;gap:4px;min-width:0;flex:1}
+.study-sentence .de-label{font-size:16px;line-height:1.4;text-align:left}
+.study-sentence .ar-label{font-size:14px;line-height:1.5;text-align:right}
+.dialogue-block{background:linear-gradient(145deg,#fff,#fffafd)}
+.dialogue-grid .sentence.item{min-height:150px}
+@media(max-width:900px){.vocab-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){
+ .study-block{padding:9px;border-radius:13px}
+ .vocab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .study-sentence-grid,.dialogue-grid{grid-template-columns:1fr}
+ .study-word.item{min-height:92px}
+ .study-word .de-label{font-size:14px}
+ .study-word .ar-label{font-size:12px}
+ .study-sentence .de-label{font-size:15px}
+ .study-sentence .ar-label{font-size:13px}
+}
+@media(max-width:390px){.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style id="optionalExercisesNavigation">
+.optional-exercise-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px;padding:11px 4px 0;direction:rtl}
+.optional-exercise-btn{border:1px solid #b9d8f0;border-radius:11px;background:#f2f8ff;color:#155b91;padding:9px 14px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}
+.optional-exercise-btn:hover{background:#e5f3ff;border-color:#83bce8}
+.optional-exercise-row span{font:12px/1.6 Tahoma,Arial,sans-serif;color:#70879c}
+@media(max-width:560px){.optional-exercise-row{gap:7px;padding-top:8px}.optional-exercise-btn{font-size:12px;padding:8px 11px}}
+</style>
+
+<style id="greetingVocabularyPhotoCards">
+/* Photo-led vocabulary tiles matching the supplied reference design.
+   Only vocabulary entries that contain an image use this horizontal layout. */
+.vocab-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.study-word.item.has-photo{
+  min-height:108px;padding:8px 9px;gap:11px;flex-direction:row;
+  align-items:center;justify-content:flex-start;text-align:center;
+  background:#fff;border:1px solid #dce9f7;border-radius:16px;
+  box-shadow:0 3px 11px #093f7d0b;
+}
+.study-word.item.has-photo .study-word-photo{
+  display:block;width:42%;min-width:0;max-width:none;height:86px;flex:0 0 42%;
+  margin:0;object-fit:cover;border-radius:11px;pointer-events:none;
+}
+.study-word.item.has-photo .label-stack{
+  display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;min-width:0;width:auto;
+}
+.study-word.item.has-photo .de-label{
+  font-size:clamp(13px,1.2vw,18px);line-height:1.3;text-align:center;
+  overflow-wrap:anywhere;hyphens:auto;
+}
+.study-word.item.has-photo .ar-label{
+  font-size:clamp(12px,.95vw,16px);line-height:1.45;text-align:center;
+}
+.study-word.item.has-photo:hover{border-color:#b8d5f1;box-shadow:0 6px 16px #1c548c18}
+@media(max-width:900px){.vocab-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){
+  .vocab-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .study-word.item.has-photo{min-height:92px;padding:7px;gap:8px}
+  .study-word.item.has-photo .study-word-photo{height:72px}
+  .study-word.item.has-photo .de-label{font-size:14px}
+  .study-word.item.has-photo .ar-label{font-size:12px}
+}
+@media(max-width:390px){
+  .vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .study-word.item.has-photo{min-height:84px;padding:6px;gap:7px}
+  .study-word.item.has-photo .study-word-photo{height:64px}
+  .study-word.item.has-photo .de-label{font-size:13px}
+  .study-word.item.has-photo .ar-label{font-size:11px}
+}
+</style>
+
+
+<style id="family-photo-sentence-cards">
+.study-sentence.item.has-photo{
+  min-height:98px;padding:8px 11px;gap:10px;align-items:center;
+  background:#fff;border:1px solid #dce9f7;border-radius:15px;
+  box-shadow:0 3px 11px #093f7d0b;
+}
+.study-sentence.item.has-photo .study-sentence-photo{
+  display:block;width:22%;height:88px;min-width:92px;max-width:176px;
+  flex:0 0 22%;object-fit:cover;border-radius:12px;pointer-events:none;
+}
+.study-sentence.item.has-photo .study-sentence-mark{font-size:23px;flex:0 0 auto}
+.study-sentence.item.has-photo .label-stack{
+  display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:5px
+}
+.study-sentence.item.has-photo .de-label{font-size:clamp(14px,1.15vw,18px);line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.study-sentence.item.has-photo .ar-label{font-size:clamp(12px,.95vw,16px);line-height:1.45;text-align:right}
+.single-stage .tabs,.single-stage .controls{display:none}
+@media(max-width:650px){
+  .study-sentence.item.has-photo{min-height:86px;padding:7px;gap:8px}
+  .study-sentence.item.has-photo .study-sentence-photo{width:27%;min-width:78px;height:72px;flex-basis:27%}
+  .study-sentence.item.has-photo .study-sentence-mark{font-size:19px}
+  .study-sentence.item.has-photo .de-label{font-size:14px}
+  .study-sentence.item.has-photo .ar-label{font-size:12px}
+}
+</style>
+
+<style id="zeit-illustrations">.study-word.item.has-photo .study-word-photo,.study-sentence.item.has-photo .study-sentence-photo{object-fit:contain;background:#edf5fc}.study-word.item.has-photo .study-word-photo{aspect-ratio:4/3}.study-word.item.has-photo .de-label{overflow-wrap:normal;hyphens:auto}.study-sentence.item.has-photo{background:linear-gradient(100deg,#fff,#f0f9ff)}.vocab-grid{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1050px){.vocab-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:760px){.vocab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:500px){.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-word.item.has-photo{gap:6px;padding:6px}.study-word.item.has-photo .de-label{font-size:13px}.study-word.item.has-photo .ar-label{font-size:11px}}</style></head>
+<body>
+<main class="shell">
+ <header class="top"><h1 lang="de" dir="ltr">Die Zeit und die Uhrzeit</h1><button type="button" id="deutschLessonInternalExit" aria-label="الخروج من الدرس مع حفظ التقدم">🚪 الخروج من الدرس</button></header>
+ <section class="deck" aria-label="أقسام درس الوقت والساعة">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام الدرس"></nav>
+  <div class="section-bar"><h2 class="section-heading" id="sectionHeading"><span class="section-de">Zeit und Zeiteinheiten</span><span class="section-ar">— الوقت ووحداته</span></h2><span class="counter" id="slideCount">1 / 4</span></div>
+  <div class="viewport" id="viewport" role="region" aria-roledescription="carousel" aria-label="سلايدر أقسام الدرس" tabindex="0"></div>
+  <div class="optional-exercise-row" id="optionalExerciseRow"><button type="button" class="optional-exercise-btn" id="optionalExercises">ابدأ تمارين المرحلة — 10 أسئلة</button><span>اختبر فهمك في مفردات الوقت والساعة والجمل ديال كل مرحلة.</span></div>
+  <div class="quiz-panel" id="quizPanel" hidden aria-live="polite"></div>
+  <div class="controls"><button type="button" class="nav" id="prev">❮ السابق</button><div class="dots" id="dots"></div><button type="button" class="nav" id="next">التالي ❯</button></div>
+ </section>
+</main>
+<div class="modal-bg" id="modalBg" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalLabel">
+ <div class="modal-header"><span id="modalLabel">الترجمة والنطق</span><button id="closeBtn" aria-label="إغلاق" type="button">×</button></div>
+ <div class="modal-content"><p id="deText" class="modal-de" lang="de"></p><p id="arText" class="modal-ar" lang="ar"></p><div class="modal-actions"><button type="button" id="playDe">🔊 النطق بالألمانية</button><button type="button" id="playAr">🔊 النطق بالعربية</button></div><p class="tip">الصوت يعتمد على الأصوات المثبتة على الجهاز والمتصفح.</p></div>
+</div></div>
+<script>
+
+const SECTIONS=[{"id":"zeit","title":"Zeit und Zeiteinheiten","ar":"الوقت ووحداته","color":"#e78a28","layout":"sentences-grid","words":[{"de":"die Zeit","ar":"الوقت","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZiZTlkNiIvPjxyZWN0IHg9IjQ3IiB5PSIxMyIgd2lkdGg9IjY2IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjOGE1YTQ2Ii8+PHJlY3QgeD0iNDciIHk9Ijk4IiB3aWR0aD0iNjYiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiM4YTVhNDYiLz48cGF0aCBkPSJNNTMgMjIgSDEwNyBRMTA1IDQzIDgwIDYwIFE1NSA3NyA1MyA5OCBIMTA3IFExMDUgNzcgODAgNjAgUTU1IDQzIDUzIDIyWiIgZmlsbD0iI2ZmZjhlOCIgc3Ryb2tlPSIjYWQ4ODY5IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTkgMzEgSDEwMSBMODAgNTRaIE01OSA5NCBMODAgNzYgTDEwMSA5NFoiIGZpbGw9IiNlZmIzNGUiLz48L3N2Zz4="},{"de":"die Uhr","ar":"الساعة (أداة معرفة الوقت)","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSIxMDAuMDAiIHkyPSI1Ni4wMCIgc3Ryb2tlPSIjMTczNzc1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI4MCIgeTE9IjU2IiB4Mj0iODAuMDAiIHkyPSIyNC4wMCIgc3Ryb2tlPSIjZjE0OTg1IiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1NiIgcj0iNCIgZmlsbD0iIzE3Mzc3NSIvPjwvc3ZnPg=="},{"de":"die Stunde","ar":"الساعة (60 دقيقة)","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+NjAgbWluPC90ZXh0Pjwvc3ZnPg=="},{"de":"die Minute","ar":"الدقيقة","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+NjAgczwvdGV4dD48L3N2Zz4="},{"de":"die Sekunde","ar":"الثانية","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MSBzPC90ZXh0Pjwvc3ZnPg=="},{"de":"der Tag","ar":"اليوم","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+MjQgaDwvdGV4dD48L3N2Zz4="},{"de":"die Woche","ar":"الأسبوع","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+NyBUYWdlPC90ZXh0Pjwvc3ZnPg=="},{"de":"der Monat","ar":"الشهر","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+TW9uYXQ8L3RleHQ+PC9zdmc+"},{"de":"das Jahr","ar":"السنة","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+MTIgTW9uYXRlPC90ZXh0Pjwvc3ZnPg=="},{"de":"der Kalender","ar":"التقويم","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+MjAyNjwvdGV4dD48L3N2Zz4="}],"examples":[{"de":"Eine Stunde hat 60 Minuten.","ar":"الساعة فيها 60 دقيقة.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+NjAgbWluPC90ZXh0Pjwvc3ZnPg=="},{"de":"Eine Minute hat 60 Sekunden.","ar":"الدقيقة فيها 60 ثانية.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+NjAgczwvdGV4dD48L3N2Zz4="},{"de":"Ein Tag hat 24 Stunden.","ar":"اليوم فيه 24 ساعة.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+MjQgaDwvdGV4dD48L3N2Zz4="},{"de":"Eine Woche hat sieben Tage.","ar":"الأسبوع فيه سبعة أيام.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+NyBUYWdlPC90ZXh0Pjwvc3ZnPg=="},{"de":"Ein Jahr hat zwölf Monate.","ar":"السنة فيها اثنا عشر شهراً.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+MTIgTW9uYXRlPC90ZXh0Pjwvc3ZnPg=="},{"de":"Ich habe keine Zeit.","ar":"ليس لدي وقت.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZiZTlkNiIvPjxyZWN0IHg9IjQ3IiB5PSIxMyIgd2lkdGg9IjY2IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjOGE1YTQ2Ii8+PHJlY3QgeD0iNDciIHk9Ijk4IiB3aWR0aD0iNjYiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiM4YTVhNDYiLz48cGF0aCBkPSJNNTMgMjIgSDEwNyBRMTA1IDQzIDgwIDYwIFE1NSA3NyA1MyA5OCBIMTA3IFExMDUgNzcgODAgNjAgUTU1IDQzIDUzIDIyWiIgZmlsbD0iI2ZmZjhlOCIgc3Ryb2tlPSIjYWQ4ODY5IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTkgMzEgSDEwMSBMODAgNTRaIE01OSA5NCBMODAgNzYgTDEwMSA5NFoiIGZpbGw9IiNlZmIzNGUiLz48L3N2Zz4="}],"items":[]},{"id":"uhrzeit","title":"Die offizielle Uhrzeit","ar":"قراءة الساعة الرسمية","color":"#2796d6","layout":"sentences-grid","words":[{"de":"morgens","ar":"صباحاً","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjNjNyIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4MGNiYTYiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjQzIiByPSIyMyIgZmlsbD0iI2ZmYzU1NyIgc3Ryb2tlPSIjZWZhMjM3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEwLjAiIHkxPSI0My4wIiB4Mj0iMTE4LjAiIHkyPSI0My4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjEwMS4yIiB5MT0iNjQuMiIgeDI9IjEwNi45IiB5Mj0iNjkuOSIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI4MC4wIiB5MT0iNzMuMCIgeDI9IjgwLjAiIHkyPSI4MS4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4LjgiIHkxPSI2NC4yIiB4Mj0iNTMuMSIgeTI9IjY5LjkiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTAuMCIgeTE9IjQzLjAiIHgyPSI0Mi4wIiB5Mj0iNDMuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1OC44IiB5MT0iMjEuOCIgeDI9IjUzLjEiIHkyPSIxNi4xIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwLjAiIHkxPSIxMy4wIiB4Mj0iODAuMCIgeTI9IjUuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxMDEuMiIgeTE9IjIxLjgiIHgyPSIxMDYuOSIgeTI9IjE2LjEiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iMTExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkFNPC90ZXh0Pjwvc3ZnPg=="},{"de":"abends","ar":"مساءً","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2RmZTdmYiIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4Nzk5YzgiLz48Y2lyY2xlIGN4PSI3OSIgY3k9IjQyIiByPSIyNSIgZmlsbD0iI2Y5ZTZhNSIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzQiIHI9IjIzIiBmaWxsPSIjZGZlN2ZiIi8+PGcgZmlsbD0iI2ZmZiI+PGNpcmNsZSBjeD0iMzUiIGN5PSIyMyIgcj0iMyIvPjxjaXJjbGUgY3g9IjEyNiIgY3k9IjQ4IiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMTUiIHI9IjIiLz48L2c+PHRleHQgeD0iODAiIHk9IjExMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj5QTTwvdGV4dD48L3N2Zz4="},{"de":"die Uhrzeit","ar":"التوقيت","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MDg6MDA8L3RleHQ+PC9zdmc+"},{"de":"null","ar":"صفر","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MDwvdGV4dD48L3N2Zz4="},{"de":"acht","ar":"ثمانية","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48L3N2Zz4="},{"de":"zehn","ar":"عشرة","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MTA8L3RleHQ+PC9zdmc+"},{"de":"zwanzig","ar":"عشرون","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MjA8L3RleHQ+PC9zdmc+"},{"de":"dreißig","ar":"ثلاثون","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MzA8L3RleHQ+PC9zdmc+"},{"de":"fünfzehn","ar":"خمسة عشر","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MTU8L3RleHQ+PC9zdmc+"}],"examples":[{"de":"Wie spät ist es?","ar":"كم الساعة الآن؟","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2Mi42OCIgeTI9IjY2LjAwIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9IjI0LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Es ist acht Uhr.","ar":"الساعة الثامنة تماماً.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MDg6MDA8L3RleHQ+PC9zdmc+"},{"de":"Es ist zehn Uhr fünfzehn.","ar":"الساعة العاشرة وخمس عشرة دقيقة.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MTA6MTU8L3RleHQ+PC9zdmc+"},{"de":"Es ist vierzehn Uhr zwanzig.","ar":"الساعة الثانية وعشرون دقيقة بعد الظهر.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MTQ6MjA8L3RleHQ+PC9zdmc+"},{"de":"Es ist achtzehn Uhr dreißig.","ar":"الساعة السادسة والنصف مساءً.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MTg6MzA8L3RleHQ+PC9zdmc+"},{"de":"Es ist null Uhr.","ar":"الساعة الثانية عشرة منتصف الليل.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MDA6MDA8L3RleHQ+PC9zdmc+"},{"de":"Es ist zwölf Uhr.","ar":"الساعة الثانية عشرة ظهراً (12:00).","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MTI6MDA8L3RleHQ+PC9zdmc+"}],"items":[]},{"id":"alltag-uhr","title":"Die Uhrzeit im Alltag","ar":"قراءة الساعة في الحياة اليومية","color":"#ef3d91","layout":"sentences-grid","words":[{"de":"vor","ar":"قبل","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2My4xMyIgeTI9IjY2Ljc1IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2NC4wMCIgeTI9IjI4LjI5IiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"nach","ar":"بعد","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2Mi4yNiIgeTI9IjY1LjIzIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI5Ni4wMCIgeTI9IjI4LjI5IiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"halb","ar":"النصف","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC42OCIgeTI9IjYxLjE4IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9Ijg4LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"das Viertel","ar":"الربع","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MS41MiIgeTI9IjYzLjY1IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSIxMTIuMDAiIHkyPSI1Ni4wMCIgc3Ryb2tlPSIjZjE0OTg1IiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1NiIgcj0iNCIgZmlsbD0iIzE3Mzc3NSIvPjwvc3ZnPg=="},{"de":"genau","ar":"بالضبط","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2Mi42OCIgeTI9IjY2LjAwIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9IjI0LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"fünf","ar":"خمسة","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48L3N2Zz4="},{"de":"fünf vor","ar":"ناقص خمس دقائق","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2My4xMyIgeTI9IjY2Ljc1IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2NC4wMCIgeTI9IjI4LjI5IiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"fünf nach","ar":"وخمس دقائق","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2Mi4yNiIgeTI9IjY1LjIzIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI5Ni4wMCIgeTI9IjI4LjI5IiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Viertel nach","ar":"والربع","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MS41MiIgeTI9IjYzLjY1IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSIxMTIuMDAiIHkyPSI1Ni4wMCIgc3Ryb2tlPSIjZjE0OTg1IiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1NiIgcj0iNCIgZmlsbD0iIzE3Mzc3NSIvPjwvc3ZnPg=="},{"de":"Viertel vor","ar":"إلا ربعاً","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC4xNyIgeTI9IjU4LjYxIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI0OC4wMCIgeTI9IjU2LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"}],"examples":[{"de":"Es ist fünf nach acht.","ar":"الساعة الثامنة وخمس دقائق.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2Mi4yNiIgeTI9IjY1LjIzIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI5Ni4wMCIgeTI9IjI4LjI5IiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Es ist zehn nach acht.","ar":"الساعة الثامنة وعشر دقائق.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MS44NyIgeTI9IjY0LjQ1IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSIxMDcuNzEiIHkyPSI0MC4wMCIgc3Ryb2tlPSIjZjE0OTg1IiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1NiIgcj0iNCIgZmlsbD0iIzE3Mzc3NSIvPjwvc3ZnPg=="},{"de":"Es ist Viertel nach acht.","ar":"الساعة الثامنة والربع.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MS41MiIgeTI9IjYzLjY1IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSIxMTIuMDAiIHkyPSI1Ni4wMCIgc3Ryb2tlPSIjZjE0OTg1IiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iODAiIGN5PSI1NiIgcj0iNCIgZmlsbD0iIzE3Mzc3NSIvPjwvc3ZnPg=="},{"de":"Es ist halb neun.","ar":"الساعة الثامنة والنصف.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC42OCIgeTI9IjYxLjE4IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9Ijg4LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Es ist Viertel vor neun.","ar":"الساعة التاسعة إلا ربعاً.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC4xNyIgeTI9IjU4LjYxIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI0OC4wMCIgeTI9IjU2LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Es ist zehn vor neun.","ar":"الساعة التاسعة إلا عشر دقائق.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC4wOCIgeTI9IjU3Ljc0IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI1Mi4yOSIgeTI9IjQwLjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Es ist fünf vor neun.","ar":"الساعة التاسعة إلا خمس دقائق.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC4wMiIgeTI9IjU2Ljg3IiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2NC4wMCIgeTI9IjI4LjI5IiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"}],"items":[]},{"id":"tageszeit","title":"Tageszeiten und Termine","ar":"أوقات اليوم والمواعيد","color":"#36a388","layout":"sentences-grid","words":[{"de":"der Morgen","ar":"الصباح","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjNjNyIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4MGNiYTYiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjQzIiByPSIyMyIgZmlsbD0iI2ZmYzU1NyIgc3Ryb2tlPSIjZWZhMjM3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEwLjAiIHkxPSI0My4wIiB4Mj0iMTE4LjAiIHkyPSI0My4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjEwMS4yIiB5MT0iNjQuMiIgeDI9IjEwNi45IiB5Mj0iNjkuOSIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI4MC4wIiB5MT0iNzMuMCIgeDI9IjgwLjAiIHkyPSI4MS4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4LjgiIHkxPSI2NC4yIiB4Mj0iNTMuMSIgeTI9IjY5LjkiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTAuMCIgeTE9IjQzLjAiIHgyPSI0Mi4wIiB5Mj0iNDMuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1OC44IiB5MT0iMjEuOCIgeDI9IjUzLjEiIHkyPSIxNi4xIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwLjAiIHkxPSIxMy4wIiB4Mj0iODAuMCIgeTI9IjUuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxMDEuMiIgeTE9IjIxLjgiIHgyPSIxMDYuOSIgeTI9IjE2LjEiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iMTExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPjA24oCTMDk8L3RleHQ+PC9zdmc+"},{"de":"der Vormittag","ar":"قبل الظهر","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjNjNyIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4MGNiYTYiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjQzIiByPSIyMyIgZmlsbD0iI2ZmYzU1NyIgc3Ryb2tlPSIjZWZhMjM3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEwLjAiIHkxPSI0My4wIiB4Mj0iMTE4LjAiIHkyPSI0My4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjEwMS4yIiB5MT0iNjQuMiIgeDI9IjEwNi45IiB5Mj0iNjkuOSIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI4MC4wIiB5MT0iNzMuMCIgeDI9IjgwLjAiIHkyPSI4MS4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4LjgiIHkxPSI2NC4yIiB4Mj0iNTMuMSIgeTI9IjY5LjkiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTAuMCIgeTE9IjQzLjAiIHgyPSI0Mi4wIiB5Mj0iNDMuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1OC44IiB5MT0iMjEuOCIgeDI9IjUzLjEiIHkyPSIxNi4xIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwLjAiIHkxPSIxMy4wIiB4Mj0iODAuMCIgeTI9IjUuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxMDEuMiIgeTE9IjIxLjgiIHgyPSIxMDYuOSIgeTI9IjE2LjEiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iMTExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPjA54oCTMTI8L3RleHQ+PC9zdmc+"},{"de":"der Mittag","ar":"الظهر","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjNjNyIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4MGNiYTYiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjQzIiByPSIyMyIgZmlsbD0iI2ZmYzU1NyIgc3Ryb2tlPSIjZWZhMjM3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEwLjAiIHkxPSI0My4wIiB4Mj0iMTE4LjAiIHkyPSI0My4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjEwMS4yIiB5MT0iNjQuMiIgeDI9IjEwNi45IiB5Mj0iNjkuOSIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI4MC4wIiB5MT0iNzMuMCIgeDI9IjgwLjAiIHkyPSI4MS4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4LjgiIHkxPSI2NC4yIiB4Mj0iNTMuMSIgeTI9IjY5LjkiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTAuMCIgeTE9IjQzLjAiIHgyPSI0Mi4wIiB5Mj0iNDMuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1OC44IiB5MT0iMjEuOCIgeDI9IjUzLjEiIHkyPSIxNi4xIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwLjAiIHkxPSIxMy4wIiB4Mj0iODAuMCIgeTI9IjUuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxMDEuMiIgeTE9IjIxLjgiIHgyPSIxMDYuOSIgeTI9IjE2LjEiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iMTExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPjEyOjAwPC90ZXh0Pjwvc3ZnPg=="},{"de":"der Nachmittag","ar":"بعد الظهر","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2UyZjVlMyIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4MGNiYTYiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjQzIiByPSIyMyIgZmlsbD0iI2ZmYzU1NyIgc3Ryb2tlPSIjZWZhMjM3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTEwLjAiIHkxPSI0My4wIiB4Mj0iMTE4LjAiIHkyPSI0My4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjEwMS4yIiB5MT0iNjQuMiIgeDI9IjEwNi45IiB5Mj0iNjkuOSIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI4MC4wIiB5MT0iNzMuMCIgeDI9IjgwLjAiIHkyPSI4MS4wIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4LjgiIHkxPSI2NC4yIiB4Mj0iNTMuMSIgeTI9IjY5LjkiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTAuMCIgeTE9IjQzLjAiIHgyPSI0Mi4wIiB5Mj0iNDMuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1OC44IiB5MT0iMjEuOCIgeDI9IjUzLjEiIHkyPSIxNi4xIiBzdHJva2U9IiNlZGFhM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwLjAiIHkxPSIxMy4wIiB4Mj0iODAuMCIgeTI9IjUuMCIgc3Ryb2tlPSIjZWRhYTNjIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSIxMDEuMiIgeTE9IjIxLjgiIHgyPSIxMDYuOSIgeTI9IjE2LjEiIHN0cm9rZT0iI2VkYWEzYyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iMTExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPlBNPC90ZXh0Pjwvc3ZnPg=="},{"de":"der Abend","ar":"المساء","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2RmZTdmYiIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4Nzk5YzgiLz48Y2lyY2xlIGN4PSI3OSIgY3k9IjQyIiByPSIyNSIgZmlsbD0iI2Y5ZTZhNSIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzQiIHI9IjIzIiBmaWxsPSIjZGZlN2ZiIi8+PGcgZmlsbD0iI2ZmZiI+PGNpcmNsZSBjeD0iMzUiIGN5PSIyMyIgcj0iMyIvPjxjaXJjbGUgY3g9IjEyNiIgY3k9IjQ4IiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMTUiIHI9IjIiLz48L2c+PHRleHQgeD0iODAiIHk9IjExMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj5BYmVuZDwvdGV4dD48L3N2Zz4="},{"de":"die Nacht","ar":"الليل","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2RmZTdmYiIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4Nzk5YzgiLz48Y2lyY2xlIGN4PSI3OSIgY3k9IjQyIiByPSIyNSIgZmlsbD0iI2Y5ZTZhNSIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzQiIHI9IjIzIiBmaWxsPSIjZGZlN2ZiIi8+PGcgZmlsbD0iI2ZmZiI+PGNpcmNsZSBjeD0iMzUiIGN5PSIyMyIgcj0iMyIvPjxjaXJjbGUgY3g9IjEyNiIgY3k9IjQ4IiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMTUiIHI9IjIiLz48L2c+PHRleHQgeD0iODAiIHk9IjExMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj5OYWNodDwvdGV4dD48L3N2Zz4="},{"de":"heute","ar":"اليوم (هذا اليوم)","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+SGV1dGU8L3RleHQ+PC9zdmc+"},{"de":"morgen","ar":"غداً","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+KzEgVGFnPC90ZXh0Pjwvc3ZnPg=="},{"de":"gestern","ar":"أمس","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+4oiSMSBUYWc8L3RleHQ+PC9zdmc+"},{"de":"der Termin","ar":"الموعد","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+MTA6MDA8L3RleHQ+PC9zdmc+"},{"de":"pünktlich","ar":"في الوقت المحدد","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC4wMCIgeTI9IjU2LjAwIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9IjI0LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"spät","ar":"متأخر","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI3OS4xMyIgeTI9IjM2LjAyIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2NC4wMCIgeTI9IjI4LjI5IiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"}],"examples":[{"de":"Um wie viel Uhr?","ar":"في أي ساعة؟","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC4wMCIgeTI9IjU2LjAwIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9IjI0LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Ich stehe um sieben Uhr auf.","ar":"أستيقظ في الساعة السابعة.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI3MC4wMCIgeTI9IjczLjMyIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9IjI0LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Ich arbeite von acht bis fünf Uhr.","ar":"أعمل من الساعة الثامنة إلى الخامسة.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U0ZjRmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI3MiIgcng9IjE3IiBmaWxsPSIjMzM1YzhjIi8+PHJlY3QgeD0iMjYiIHk9IjMxIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmOGZkZmYiLz48dGV4dCB4PSI4MCIgeT0iNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCI+MDjigJMxNzwvdGV4dD48L3N2Zz4="},{"de":"Ich habe morgen einen Termin.","ar":"لدي موعد غداً.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2ZmZjBkOCIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjEwMiIgaGVpZ2h0PSI4OCIgcng9IjEzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkNmEyNTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0yOSAyOCBRMjkgMTUgNDIgMTUgSDExOCBRMTMxIDE1IDEzMSAyOCBWNDAgSDI5WiIgZmlsbD0iI2YwNWI4MyIvPjxwYXRoIGQ9Ik01NCAxMCBWMjMgTTEwNiAxMCBWMjMiIHN0cm9rZT0iIzQ5NjQ4MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI4MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+TW9yZ2VuPC90ZXh0Pjwvc3ZnPg=="},{"de":"Am Abend lerne ich Deutsch.","ar":"أتعلم الألمانية في المساء.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2RmZTdmYiIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4Nzk5YzgiLz48Y2lyY2xlIGN4PSI3OSIgY3k9IjQyIiByPSIyNSIgZmlsbD0iI2Y5ZTZhNSIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzQiIHI9IjIzIiBmaWxsPSIjZGZlN2ZiIi8+PGcgZmlsbD0iI2ZmZiI+PGNpcmNsZSBjeD0iMzUiIGN5PSIyMyIgcj0iMyIvPjxjaXJjbGUgY3g9IjEyNiIgY3k9IjQ4IiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMTUiIHI9IjIiLz48L2c+PHRleHQgeD0iODAiIHk9IjExMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj5BYmVuZDwvdGV4dD48L3N2Zz4="},{"de":"Ich komme pünktlich.","ar":"سآتي في الوقت المحدد.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2MC4wMCIgeTI9IjU2LjAwIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9IjI0LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Der Termin ist um zehn Uhr.","ar":"الموعد في الساعة العاشرة.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2U2ZjRmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQ4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMzMjY0OWMiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjZmZmYWYwIi8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSIyMi4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iMTA5LjQ0IiBjeT0iMzkuMDAiIHI9IjEuOCIgZmlsbD0iIzQ4NjQ4NiIvPjxjaXJjbGUgY3g9IjExNC4wMCIgY3k9IjU2LjAwIiByPSIxLjgiIGZpbGw9IiM0ODY0ODYiLz48Y2lyY2xlIGN4PSIxMDkuNDQiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iOTcuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iODAuMDAiIGN5PSI5MC4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSI4NS40NCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSI3My4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNDYuMDAiIGN5PSI1Ni4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNTAuNTYiIGN5PSIzOS4wMCIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PGNpcmNsZSBjeD0iNjMuMDAiIGN5PSIyNi41NiIgcj0iMS44IiBmaWxsPSIjNDg2NDg2Ii8+PHRleHQgeD0iODAuMDAiIHk9IjMxLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4xMjwvdGV4dD48dGV4dCB4PSIxMDkuMDAiIHk9IjYwLjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTczNzc1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjExIj4zPC90ZXh0Pjx0ZXh0IHg9IjgwLjAwIiB5PSI4OS4wMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+NjwvdGV4dD48dGV4dCB4PSI1MS4wMCIgeT0iNjAuMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNzM3NzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTEiPjk8L3RleHQ+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI2Mi42OCIgeTI9IjQ2LjAwIiBzdHJva2U9IiMxNzM3NzUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjgwIiB5MT0iNTYiIHgyPSI4MC4wMCIgeTI9IjI0LjAwIiBzdHJva2U9IiNmMTQ5ODUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjU2IiByPSI0IiBmaWxsPSIjMTczNzc1Ii8+PC9zdmc+"},{"de":"Ich gehe um elf Uhr ins Bett.","ar":"أذهب إلى الفراش في الساعة الحادية عشرة.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTYwIDEyMCI+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNCIgZmlsbD0iI2RmZTdmYiIvPjxwYXRoIGQ9Ik0wIDk2IFE0MCA3MyA4MCA5NyBUMTYwIDkyIFYxMjAgSDAiIGZpbGw9IiM4Nzk5YzgiLz48Y2lyY2xlIGN4PSI3OSIgY3k9IjQyIiByPSIyNSIgZmlsbD0iI2Y5ZTZhNSIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzQiIHI9IjIzIiBmaWxsPSIjZGZlN2ZiIi8+PGcgZmlsbD0iI2ZmZiI+PGNpcmNsZSBjeD0iMzUiIGN5PSIyMyIgcj0iMyIvPjxjaXJjbGUgY3g9IjEyNiIgY3k9IjQ4IiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMTUiIHI9IjIiLz48L2c+PHRleHQgeD0iODAiIHk9IjExMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3Mzc3NSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIj4yMzowMDwvdGV4dD48L3N2Zz4="}],"items":[]}];
+const viewport=document.getElementById('viewport'), tabs=document.getElementById('tabs'), dots=document.getElementById('dots');
+const overlay=document.getElementById('modalBg'), deText=document.getElementById('deText'), arText=document.getElementById('arText');
+let current=0, active=null, previousFocus=null;
+function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
+function makeCard(item,section,index){
+  const btn=el('button','item sentence');btn.type='button';
+  btn.setAttribute('aria-label',item.qDe+' '+item.aDe+' — '+item.qAr+' '+item.aAr);
+  btn.title='اضغط لقراءة الحوار والاستماع إليه';
+  const img=el('img');img.src=item.image;img.alt='الحوار رقم '+item.n;img.draggable=false;img.loading='eager';btn.appendChild(img);
+  const stack=el('span','label-stack');
+  const de=el('span','de-label dialogue-lines');de.lang='de';
+  de.append(el('span','dialogue-line question',item.qDe),el('span','dialogue-line answer',item.aDe));
+  const ar=el('span','ar-label dialogue-lines ar');ar.lang='ar';
+  ar.append(el('span','dialogue-line question',item.qAr),el('span','dialogue-line answer',item.aAr));
+  stack.append(de,ar);btn.append(stack);
+  const modalItem={...item,de:[item.qDe,item.aDe].filter(Boolean).join('\n'),ar:[item.qAr,item.aAr].filter(Boolean).join('\n'),speak:[item.qDe,item.aDe].filter(Boolean).join('. ')};
+  btn.addEventListener('click',()=>openItem(modalItem));return btn;
+}
+function studyHeading(deText,arText){
+  const h=el('h3','study-title');
+  h.append(el('span','study-title-de',deText),el('span','study-title-ar','— '+arText));
+  return h;
+}
+function makeWordCard(item){
+  const btn=el('button','item study-word'+(item.image?' has-photo':''));btn.type='button';
+  btn.setAttribute('aria-label',item.de+' — '+item.ar);
+  btn.title='اضغط لسماع المفردة ومعرفة ترجمتها';
+  if(item.image){
+    const img=el('img','study-word-photo');img.src=item.image;img.alt=item.de;img.draggable=false;img.loading='eager';btn.appendChild(img);
+  }else{
+    btn.append(el('span','study-mark',item.icon||'📘'));
+  }
+  const stack=el('span','label-stack');
+  const de=el('span','de-label',item.de);de.lang='de';
+  const ar=el('span','ar-label',item.ar);ar.lang='ar';
+  stack.append(de,ar);btn.append(stack);
+  btn.addEventListener('click',()=>openItem(item));return btn;
+}
+function makeSentenceCard(item){
+  const btn=el('button','item sentence study-sentence'+(item.image?' has-photo':''));
+  btn.type='button';
+  btn.setAttribute('aria-label',item.de+' — '+item.ar);
+  btn.title='اضغط لسماع الجملة وقراءة ترجمتها';
+  if(item.image){
+    const img=el('img','study-sentence-photo');
+    img.src=item.image;img.alt=item.de;img.draggable=false;img.loading='eager';
+    btn.appendChild(img);
+  }
+  const mark=el('span','study-sentence-mark','💬');
+  const stack=el('span','label-stack');
+  const de=el('span','de-label',item.de);de.lang='de';
+  const ar=el('span','ar-label',item.ar);ar.lang='ar';
+  stack.append(de,ar);btn.append(mark,stack);
+  btn.addEventListener('click',()=>openItem(item));return btn;
+}
+function renderSlides(){
+  SECTIONS.forEach((section,i)=>{
+    const slide=el('section','slide');slide.id='slide-'+i;slide.setAttribute('role','group');slide.setAttribute('aria-roledescription','slide');slide.setAttribute('aria-label',section.title+' — '+section.ar);
+    const root=el('div','slide-content');
+
+    const vocabBlock=el('section','study-block');
+    vocabBlock.appendChild(studyHeading('Wichtige Vokabeln','مفردات مهمة'));
+    const vocabGrid=el('div','study-grid vocab-grid');
+    section.words.forEach(word=>vocabGrid.appendChild(makeWordCard(word)));
+    vocabBlock.appendChild(vocabGrid);
+
+    const sentenceBlock=el('section','study-block');
+    sentenceBlock.appendChild(studyHeading('Nützliche Sätze','جمل مفيدة'));
+    const sentenceGrid=el('div','study-grid study-sentence-grid');
+    section.examples.forEach(example=>sentenceGrid.appendChild(makeSentenceCard(example)));
+    sentenceBlock.appendChild(sentenceGrid);
+
+    root.append(vocabBlock,sentenceBlock); if(section.id==='alltag-uhr'){const note=el('p','tip','ملاحظة: halb neun = 08:30. فالألمانية، halb كتشير لنصف ساعة قبل الساعة الموالية.');note.dir='rtl';root.append(note);}
+    slide.appendChild(root);viewport.appendChild(slide);
+    const dot=el('button','dot');dot.type='button';dot.setAttribute('aria-label','اذهب إلى '+section.ar);dot.addEventListener('click',()=>{if(!quizMode)goTo(i)});dots.appendChild(dot);
+    const tab=el('button','tab',section.ar);tab.type='button';tab.id='tab-'+i;tab.setAttribute('role','tab');tab.appendChild(el('span','',section.title));tab.addEventListener('click',()=>{if(!quizMode)goTo(i)});tabs.appendChild(tab);
+  });
+}
+const QUIZ_TOTAL=10;
+const QUIZ_TYPES=['meaning','letters','sentence','listen','write','meaning','letters','sentence','listen','write'];
+const QUIZ_LABELS={meaning:'🧩 المعاني والترجمة',letters:'🔤 الحروف مبعثرة',sentence:'📝 رتب الجملة',listen:'🎧 استمع وجاوب',write:'⌨️ اكتب بالألمانية'};
+// Very short model sentences use the vocabulary taught in each respective stage.
+const SENTENCE_EXAMPLES={
+ city:[{de:'Das ist der Bahnhof.',ar:'هذه محطة القطار.'},{de:'Das ist die Schule.',ar:'هذه المدرسة.'}],
+ home:[{de:'Das ist das Wohnzimmer.',ar:'هذه غرفة المعيشة.'},{de:'Das ist die Küche.',ar:'هذا المطبخ.'}],
+ transport:[{de:'Ich fahre mit dem Bus.',ar:'أذهب بالحافلة.'},{de:'Ich fahre mit der U-Bahn.',ar:'أتنقل بالمترو.'}],
+ verbs:[{de:'Ich lerne Deutsch.',ar:'أنا أتعلم الألمانية.'},{de:'Ich wohne hier.',ar:'أنا أسكن هنا.'}],
+ adj:[{de:'Das Haus ist groß.',ar:'المنزل كبير.'},{de:'Der Park ist schön.',ar:'الحديقة جميلة.'}],
+ sentences:[{de:'Ich gehe oft ins Kino.',ar:'أذهب غالبًا إلى السينما.'},{de:'Der Park ist schön und ruhig.',ar:'الحديقة جميلة وهادئة.'}]
+};
+const quizPanel=document.getElementById('quizPanel');
+const progress=SECTIONS.map(()=>({done:false,score:0}));
+let quizMode=false,quizIndex=0,quizAnswered=false,quizScore=0,quizQuestions=[];
+const quizElement=(tag,cls,value)=>el(tag,cls,value);
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function shuffledOutOfOrder(values){let mixed=shuffle(values);for(let tries=0;tries<10&&mixed.every((v,i)=>v.id===values[i].id);tries++)mixed=shuffle(values);if(mixed.every((v,i)=>v.id===values[i].id)&&values.length>1)mixed=[...values.slice(1),values[0]];return mixed}
+function normalizeAnswer(value){return String(value).normalize('NFC').toLowerCase().trim().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.!?,،؟؛:]/g,'').replace(/\s+/g,' ')}
+function quizChoices(item,other,field){return shuffle([item[field],...shuffle([...new Set(other.filter(x=>x[field]!==item[field]).map(x=>x[field]))]).slice(0,3)])}
+function spellingItems(section){
+  return section.words
+   .map(x=>({...x,de:x.de.replace(/^(der|die|das)\s+/i,'').trim()}))
+   .filter(x=>/^[\p{L}]+$/u.test(x.de)&&[...x.de].length>=3);
+ }
+ function writingItems(section){
+  return section.items.flatMap(it=>[
+   {de:it.qDe,ar:it.qAr,speak:it.qDe},
+   {de:it.aDe,ar:it.aAr,speak:it.aDe}
+  ]);
+ }
+ function makeQuestions(section){
+  const allTerms=SECTIONS.flatMap(s=>[...s.words,...s.examples]);
+  const meanings=shuffle([...section.words,...section.examples]).slice(0,2);
+  const spelling=shuffle(spellingItems(section)).slice(0,2);
+  const sentences=shuffle(section.examples).slice(0,2);
+  const listening=shuffle([...section.words,...section.examples]).slice(0,2);
+  const writing=shuffle([...section.examples,...section.words]).slice(0,2);
+  const questions=[];
+  for(let i=0;i<QUIZ_TOTAL;i++){
+    const kind=QUIZ_TYPES[i],position=Math.floor(i/5);
+    const item={meaning:meanings,letters:spelling,sentence:sentences,listen:listening,write:writing}[kind][position];
+    if(kind==='meaning')questions.push({kind,prompt:'اختار الترجمة العربية الصحيحة للكلمة أو الجملة الألمانية.',target:item.de,answer:item.ar,options:quizChoices(item,allTerms.filter(x=>x.ar!==item.ar),'ar')});
+    if(kind==='letters')questions.push({kind,prompt:'الحروف مبعثرة! رتبها باش تكتب المفردة الألمانية.',target:item.ar,answer:item.de,letters:true});
+    if(kind==='sentence')questions.push({kind,prompt:'رتب الكلمات باش تركّب الجملة الألمانية الصحيحة.',target:item.ar,answer:item.de,words:true});
+    if(kind==='listen')questions.push({kind,prompt:'سمع الكلمة أو العبارة بالألمانية، ومن بعد اختار المعنى الصحيح.',answer:item.ar,speak:item.speak||item.de,options:quizChoices(item,allTerms.filter(x=>x.ar!==item.ar),'ar')});
+    if(kind==='write')questions.push({kind,prompt:'شوف المعنى بالعربية، واكتب المقابل ديالو بالألمانية.',target:item.ar,answer:item.de,writing:true});
+  }
+  return questions;
+}
+function startQuiz(){
+ if(quizMode)return;
+ quizMode=true;document.querySelector('.controls').classList.add('quiz-active');document.getElementById('optionalExerciseRow').hidden=true;quizIndex=0;quizScore=0;quizAnswered=false;quizQuestions=makeQuestions(SECTIONS[current]);
+ viewport.hidden=true;quizPanel.hidden=false;
+ document.getElementById('sectionHeading').querySelector('.section-ar').textContent='— تمارين: '+SECTIONS[current].ar;
+ document.getElementById('prev').textContent='❮ السابق';document.getElementById('next').hidden=true;
+ renderQuestion();quizPanel.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function renderQuestion(){
+ const q=quizQuestions[quizIndex];quizAnswered=false;quizPanel.replaceChildren();
+ const head=quizElement('div','quiz-head');head.append(quizElement('span','quiz-kind',QUIZ_LABELS[q.kind]),quizElement('span','quiz-counter',(quizIndex+1)+' / '+QUIZ_TOTAL));quizPanel.append(head);
+ const track=quizElement('div','quiz-track');const bar=quizElement('div','');bar.style.width=quizIndex/QUIZ_TOTAL*100+'%';track.append(bar);quizPanel.append(track);
+ quizPanel.append(quizElement('div','quiz-instruction',q.prompt));
+ if(q.target){const target=quizElement('div','quiz-target'+(q.kind!=='meaning'?' ar-prompt':''),q.target);target.lang=q.kind==='meaning'?'de':'ar';quizPanel.append(target)}
+ const feedback=quizElement('div','quiz-feedback');feedback.hidden=true;
+ const bottom=quizElement('div','quiz-foot quiz-foot--question'),score=quizElement('span','quiz-stage-note','النقاط: '+quizScore+' / '+quizIndex);
+ const next=quizElement('button','quiz-go',quizIndex===QUIZ_TOTAL-1?'شوف النتيجة ❯':'السؤال الموالي ❯');next.type='button';next.disabled=true;
+ next.onclick=()=>{if(!quizAnswered)return;if(quizIndex===QUIZ_TOTAL-1)finishQuiz();else{quizIndex++;renderQuestion()}};
+ const interactive=[];
+ function showResult(ok){
+  if(quizAnswered)return;quizAnswered=true;if(ok)quizScore++;
+  interactive.forEach(el=>el.disabled=true);
+  feedback.hidden=false;feedback.className='quiz-feedback '+(ok?'ok':'no');
+  feedback.append(quizElement('span','',ok?'✅ برافو! الجواب صحيح.':'❌ الجواب ماشي صحيح.'));
+  const answer=quizElement('span','correct-answer',q.answer);answer.lang=q.kind==='meaning'||q.kind==='listen'?'ar':'de';if(q.kind==='meaning'||q.kind==='listen')answer.style.direction='rtl';feedback.append(answer);
+  score.textContent='النقاط: '+quizScore+' / '+(quizIndex+1);next.disabled=false;
+ }
+ if(q.kind==='meaning'||q.kind==='listen'){
+  if(q.kind==='listen'){
+   const audio=quizElement('div','quiz-audio');const play=quizElement('button','quiz-sound','🔊 اضغط باش تسمع الكلمة');play.type='button';play.onclick=()=>speak(q.speak,'de-DE');audio.append(play);quizPanel.append(audio);
+   quizPanel.append(quizElement('div','quiz-hint','تقدر تسمع الكلمة أكثر من مرة قبل الجواب.'));
+  }
+  const options=quizElement('div','quiz-options');
+  q.options.forEach(value=>{
+   const btn=quizElement('button','quiz-option',value);btn.type='button';btn.lang='ar';interactive.push(btn);
+   btn.onclick=()=>{if(quizAnswered)return;showResult(value===q.answer);[...options.children].forEach(b=>{if(b.textContent===q.answer)b.classList.add('correct');else if(b===btn)b.classList.add('wrong')})};
+   options.append(btn);
+  });quizPanel.append(options);
+ }else if(q.kind==='letters'||q.kind==='sentence'){
+  const symbols=q.kind==='letters'?Array.from(q.answer):q.answer.replace(/[.!?]+$/,'').trim().split(/\s+/);
+  const tiles=shuffledOutOfOrder(symbols.map((val,id)=>({val,id})));let selected=[];
+  const answerBox=quizElement('div','quiz-constructed');answerBox.setAttribute('aria-label','الكلمة أو الجملة اللي كتكوّن');
+  const options=quizElement('div','quiz-tiles');
+  function redraw(){
+   answerBox.replaceChildren();
+   if(!selected.length)answerBox.append(quizElement('span','quiz-placeholder','اضغط على الحروف أو الكلمات بالترتيب الصحيح'));
+   selected.forEach(tile=>{const chip=quizElement('button','quiz-tile quiz-picked',tile.val);chip.type='button';chip.title='اضغط باش تحيد هاد العنصر';chip.disabled=quizAnswered;chip.onclick=()=>{selected=selected.filter(t=>t.id!==tile.id);redraw()};answerBox.append(chip)});
+   options.replaceChildren();tiles.forEach(tile=>{const btn=quizElement('button','quiz-tile',tile.val);btn.type='button';btn.disabled=quizAnswered||selected.some(t=>t.id===tile.id);btn.onclick=()=>{selected.push(tile);redraw()};options.append(btn)});
+   check.disabled=quizAnswered||selected.length!==symbols.length;
+  }
+  const actions=quizElement('div','quiz-actions');const reset=quizElement('button','quiz-reset','↶ مسح الترتيب');reset.type='button';reset.onclick=()=>{selected=[];redraw()};
+  const check=quizElement('button','quiz-check','✔ تحقق من الجواب');check.type='button';check.onclick=()=>{if(selected.length!==symbols.length||quizAnswered)return;const value=q.kind==='letters'?selected.map(t=>t.val).join(''):selected.map(t=>t.val).join(' ');showResult(normalizeAnswer(value)===normalizeAnswer(q.answer));redraw();reset.disabled=true};
+  interactive.push(reset,check);
+  quizPanel.append(answerBox,options);actions.append(reset,check);quizPanel.append(actions);redraw();
+ }else if(q.kind==='write'){
+  quizPanel.append(quizElement('div','quiz-hint','اكتب بالألمانية. الأحرف الكبيرة والصغيرة مقبولة، وحتى ae بدل ä و ss بدل ß.'));
+  const input=quizElement('input','quiz-input');input.type='text';input.lang='de';input.dir='ltr';input.autocomplete='off';input.autocapitalize='off';input.spellcheck=false;input.placeholder='Schreib auf Deutsch ...';input.setAttribute('aria-label','كتب الجواب بالألمانية');
+  const actions=quizElement('div','quiz-actions'),check=quizElement('button','quiz-check','✔ تحقق من الكتابة');check.type='button';check.disabled=true;
+  input.addEventListener('input',()=>{check.disabled=quizAnswered||!input.value.trim()});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!check.disabled){e.preventDefault();check.click()}});
+  check.onclick=()=>showResult(normalizeAnswer(input.value)===normalizeAnswer(q.answer));
+  interactive.push(input,check);actions.append(check);quizPanel.append(input,actions);
+ }
+ quizPanel.append(feedback);const skip=quizElement('button','quiz-secondary','تجاوز التمارين والرجوع للدرس');
+  skip.type='button';skip.onclick=exitQuizToLesson;
+  bottom.append(next,score,skip);quizPanel.append(bottom);
+}
+function finishQuiz(){
+ progress[current]={done:true,score:quizScore};quizPanel.replaceChildren();
+ const result=quizElement('div','quiz-result');result.append(quizElement('div','quiz-kind','🏁 نتيجة المرحلة'));
+ result.append(quizElement('h3','','كملتي 10 تمارين ديال هاد المرحلة!'));
+ result.append(quizElement('strong','',quizScore+' / '+QUIZ_TOTAL));
+ result.append(quizElement('p','','النتيجة: '+Math.round(quizScore/QUIZ_TOTAL*100)+'% — تقدر تعاود التمارين باش تحسّن النتيجة.'));
+ const actions=quizElement('div','quiz-foot');actions.style.justifyContent='center';
+ const retry=quizElement('button','quiz-secondary','↻ عاود 10 تمارين');retry.onclick=()=>{quizMode=false;startQuiz()};
+ const backToLesson=quizElement('button','quiz-secondary','الرجوع للدرس');backToLesson.onclick=exitQuizToLesson;
+ if(current<SECTIONS.length-1){
+  const continueBtn=quizElement('button','quiz-go','المرحلة الموالية ❯');
+  continueBtn.onclick=()=>{quizMode=false;quizPanel.hidden=true;viewport.hidden=false;goTo(current+1)};
+  actions.append(retry,continueBtn,backToLesson);
+ }else{
+  result.append(quizElement('p','quiz-finish-note',progress.every(v=>v.done)?'كملتي جميع المراحل!':'كملتي تمارين المرحلة الأخيرة. تقدر ترجع للمراحل الأخرى.'));
+  actions.append(retry,backToLesson);
+ }
+ result.append(actions);quizPanel.append(result);
+ document.getElementById('next').hidden=true;updateTabs();
+}
+function updateTabs(){
+ [...tabs.children].forEach((t,i)=>{t.firstChild.textContent=SECTIONS[i].ar+(progress[i].done?' ✓':'');t.title='اضغط للانتقال إلى هذه المرحلة'});
+}
+function goTo(index){
+ if(index<0||index>=SECTIONS.length)return;
+ if(quizMode)return;
+ current=index;quizPanel.hidden=true;viewport.hidden=false;document.getElementById('optionalExerciseRow').hidden=false;
+ document.querySelector('.controls').classList.remove('quiz-active');document.getElementById('next').hidden=false;document.getElementById('prev').textContent='❮ السابق';
+ const s=SECTIONS[index];document.documentElement.style.setProperty('--accent',s.color);
+ const h=document.getElementById('sectionHeading');h.querySelector('.section-de').textContent=s.title;h.querySelector('.section-ar').textContent='— '+s.ar;
+ document.getElementById('slideCount').textContent=(index+1)+' / '+SECTIONS.length;
+ [...viewport.children].forEach((slide,j)=>{const shown=j===index;slide.classList.toggle('active',shown);slide.setAttribute('aria-hidden',String(!shown));slide.querySelectorAll('button').forEach(b=>b.tabIndex=shown?0:-1)});
+ [...dots.children].forEach((b,j)=>{if(j===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',String(j===index));b.tabIndex=j===index?0:-1});
+ document.getElementById('prev').disabled=index===0;
+ document.getElementById('next').disabled=index===SECTIONS.length-1;
+ document.getElementById('next').textContent=index===SECTIONS.length-1?'وصلتي لآخر مرحلة':'المرحلة الموالية ❯';
+ updateTabs();
+}
+function forward(){
+ if(quizMode)return;
+ if(current<SECTIONS.length-1)goTo(current+1);
+}
+function backward(){if(quizMode)return;goTo(current-1)}
+function exitQuizToLesson(){
+ quizMode=false;
+ quizPanel.hidden=true;viewport.hidden=false;
+ document.querySelector('.controls').classList.remove('quiz-active');
+ document.getElementById('optionalExerciseRow').hidden=false;
+ goTo(current);
+}
+
+function speak(value,lang){
+ if(!('speechSynthesis' in window))return;
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(value);utterance.lang=lang;
+ const voices=window.speechSynthesis.getVoices();const selected=voices.find(v=>v.lang.toLowerCase().startsWith(lang.substring(0,2).toLowerCase()));
+ if(selected)utterance.voice=selected;utterance.rate=.9;window.speechSynthesis.speak(utterance);
+}
+function openItem(item){
+ active=item;previousFocus=document.activeElement;const german=item.de||[item.qDe,item.aDe].filter(Boolean).join('\n');const arabic=item.ar||[item.qAr,item.aAr].filter(Boolean).join('\n');deText.textContent=german;arText.textContent=arabic;
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.getElementById('closeBtn').focus();
+ setTimeout(()=>{if(overlay.classList.contains('open')&&active===item)speak(item.speak||item.de||[item.qDe,item.aDe].filter(Boolean).join('. '),'de-DE')},80);
+}
+function closeModal(){
+ if(!overlay.classList.contains('open'))return;
+ overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ if(previousFocus&&previousFocus.isConnected)previousFocus.focus();
+}
+document.getElementById('prev').addEventListener('click',backward);document.getElementById('next').addEventListener('click',forward);document.getElementById('optionalExercises').addEventListener('click',startQuiz);
+document.getElementById('closeBtn').addEventListener('click',closeModal);
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();return}if(overlay.classList.contains('open'))return;if(quizMode)return;if(e.key==='ArrowLeft'){e.preventDefault();backward()}if(e.key==='ArrowRight'){e.preventDefault();forward()}});
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
+document.getElementById('playDe').addEventListener('click',()=>active&&speak(active.speak||active.de,'de-DE'));
+document.getElementById('playAr').addEventListener('click',()=>active&&speak(active.ar,'ar-MA'));
+let swipe=null;viewport.addEventListener('touchstart',e=>{if(e.touches.length===1)swipe={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+viewport.addEventListener('touchend',e=>{if(!swipe||e.changedTouches.length!==1)return;const x=e.changedTouches[0].clientX-swipe.x,y=e.changedTouches[0].clientY-swipe.y;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.3)(x<0?forward():backward());swipe=null},{passive:true});
+renderSlides();if(SECTIONS.length===1)document.body.classList.add('single-stage');goTo(0);
+// Course-owned progress v8: navigation and exercises are the source of truth.
+// Does NOT assume a parent 'resume' click represents a new stage change.
+window.DeutschCourseNativeSyncV8=(function(){
+  const PATH=location.pathname;
+  const isIndex=n=>Number.isInteger(Number(n))&&Number(n)>=0&&Number(n)<SECTIONS.length;
+  let launch=null;
+  try{
+    launch=JSON.parse(sessionStorage.getItem('deutsch_course_launch_v8:'+PATH)||'null');
+    if(launch && (launch.version!==8 || Date.now()-Number(launch.issuedAt)>3600000)) launch=null;
+  }catch(error){launch=null;}
+  const student=String(launch?.student||'standalone');
+  const key='deutsch_course_native_v8:'+student+':'+PATH;
+  const priorKey='deutsch_course_native_v7:'+student+':'+PATH;
+  function read(k){try{const data=JSON.parse(localStorage.getItem(k)||'null');return data&&typeof data==='object'?data:null;}catch(error){return null;}}
+  function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(error){}}
+  const previous=read(key)||read(priorKey);
+  const external=launch?.saved&&typeof launch.saved==='object'?launch.saved:null;
+  function stage(record){return isIndex(record?.lastTab)?Number(record.lastTab):null;}
+  function evidence(record){
+    if(!record)return 0;
+    const visited=Array.isArray(record.visitedTabs)?record.visitedTabs.filter(isIndex).map(Number):[];
+    const done=Array.isArray(record.nativeStages)?record.nativeStages:[];
+    let firstUndone=0;while(firstUndone<done.length && done[firstUndone]?.done)firstUndone++;
+    return Math.min(SECTIONS.length-1,Math.max(0,...visited,firstUndone));
+  }
+  function choose(a,b){
+    if(!a)return b;
+    if(!b)return a;
+    const aStage=stage(a),bStage=stage(b);
+    // A cursor=0 from a stale parent or old initialization must never erase a
+    // valid later native cursor. Explicit restart is handled separately.
+    if(aStage===0 && bStage>0)return b;
+    if(bStage===0 && aStage>0)return a;
+    const aTime=Date.parse(a.navigationAt||a.updatedAt||0)||0;
+    const bTime=Date.parse(b.navigationAt||b.updatedAt||0)||0;
+    return bTime>aTime?b:a;
+  }
+  let saved=null;
+  if(launch?.mode==='restart'||launch?.mode==='new'){
+    try{localStorage.removeItem(key);localStorage.removeItem(priorKey);}catch(error){}
+  }else if(launch?.mode==='resume'){
+    saved=choose(previous,external);
+  }else if(!launch){
+    saved=previous;
+  }
+  let restored=false,hydrated=false;
+  if(saved){
+    let target=stage(saved);
+    if(target===null)target=evidence(saved);
+    if(target===0){
+      // Recover pre-v8 corrupted 1/6 cursors ONLY if their graded/visited
+      // milestones prove a later stage was reached.
+      const recovered=evidence(saved);
+      if(recovered>0 && (!saved.nativeNavigationAt || Number(saved.nativeResumeVersion)<8))target=recovered;
+    }
+    target=Math.max(0,Math.min(SECTIONS.length-1,target));
+    try{
+      const oldStages=Array.isArray(saved.nativeStages)?saved.nativeStages:[];
+      progress.forEach((entry,i)=>{
+        if(oldStages[i]){
+          entry.done=!!oldStages[i].done;
+          entry.score=Math.max(0,Number(oldStages[i].score)||0);
+        }else if(i<target) entry.done=true;
+      });
+      // A stage was truly reached, so prerequisites necessarily existed.
+      for(let i=0;i<target;i++)progress[i].done=true;
+      updateTabs();
+      goTo(target);
+      restored=current===target;
+      if(restored && saved.nativeQuiz?.active){
+        const quiz=saved.nativeQuiz;
+        startQuiz();
+        if(Array.isArray(quiz.questions) && quiz.questions.length===QUIZ_TOTAL)quizQuestions=quiz.questions.slice();
+        quizScore=Math.max(0,Number(quiz.score)||0);
+        const idx=Math.max(0,Math.min(QUIZ_TOTAL-1,Math.trunc(Number(quiz.index)||0)));
+        quizIndex=Math.min(QUIZ_TOTAL-1,idx+(quiz.answered===true&&idx<QUIZ_TOTAL-1?1:0));
+        renderQuestion();
+      }
+      if(restored && Number(saved.scrollTop)>0)setTimeout(()=>scrollTo(0,Number(saved.scrollTop)),90);
+    }catch(error){console.warn('Course V8 restore failed',error);}
+  }
+  hydrated=true;
+  let latest=null,latestSignature='';
+  const status=document.createElement('span');
+  status.id='deutschResumeStatusV8';status.setAttribute('aria-live','polite');
+  status.style.cssText='display:inline-block;margin-inline-start:10px;font:600 11px Tahoma,Arial,sans-serif;color:#52789a;vertical-align:middle;white-space:nowrap';
+  document.getElementById('slideCount')?.insertAdjacentElement('afterend',status);
+  function setStatus(n){status.textContent='✓ محفوظ: '+(n+1)+' / '+SECTIONS.length+' · V8';}
+  function payload(){return {
+    nativeResumeVersion:8,lastTab:current,totalTabs:SECTIONS.length,
+    nativeStages:progress.map(v=>({done:!!v.done,score:Number(v.score)||0})),
+    nativeQuiz:quizMode?{active:true,index:quizIndex,score:quizScore,
+      answered:quizAnswered,questions:quizQuestions}:null,
+    completed:progress.every(v=>v.done),scrollTop:Math.max(0,window.scrollY||0)
+  };}
+  function save(){
+    if(!hydrated)return null;
+    const state=payload();
+    const sig=JSON.stringify({...state,scrollTop:0});
+    if(sig===latestSignature)return latest;
+    latestSignature=sig;
+    const old=read(key)||saved||{};
+    const time=new Date().toISOString();
+    latest={...old,...state,nativeNavigationAt:time,navigationAt:time,updatedAt:time};
+    write(key,latest);
+    setStatus(current);
+    if(window.parent!==window){
+      window.parent.postMessage({type:'deutsch-course-native-state-v8',
+        level:launch?.level||'A1',lessonNumber:launch?.no||5,state:latest},'*');
+      window.parent.postMessage({type:'deutsch-a1-course-progress',
+        slideIndex:current,totalSlides:SECTIONS.length,label:SECTIONS[current]?.ar||'',
+        completed:latest.completed},'*');
+    }
+    return latest;
+  }
+  function defer(){setTimeout(save,0);}
+  // Observe the actual internal functions rather than interpreting which tab
+  // was clicked. Captures keyboard, quiz transitions and next/back buttons.
+  function wrap(fn){return function(...args){const result=fn.apply(this,args);defer();return result;};}
+  goTo=wrap(goTo);
+  startQuiz=wrap(startQuiz);
+  renderQuestion=wrap(renderQuestion);
+  finishQuiz=wrap(finishQuiz);
+  document.addEventListener('click',defer,true);
+  document.addEventListener('input',defer,true);
+  document.addEventListener('change',defer,true);
+  window.addEventListener('pagehide',save);
+  window.addEventListener('beforeunload',save);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+  setStatus(current);
+  // First write only after every native stage/quiz variable has been hydrated.
+  defer();
+  return {save,get restored(){return restored;},get launch(){return launch;},get state(){return payload();}};
+})();
+
+
+// A fallback for directly opened course HTML. The platform's own capture
+// listener routes this same button without navigating away from the SPA.
+(function(){
+ const exit=document.getElementById('deutschLessonInternalExit');
+ if(!exit)return;
+ exit.addEventListener('click',()=>{
+   try{window.DeutschCourseNativeSyncV8?.save?.();}catch(error){}
+   try{window.parent.postMessage({type:'deutsch-course-exit-request'},'*');}catch(error){}
+   if(window.parent===window){exitQuizToLesson();goTo(0);window.scrollTo(0,0);}
+ });
+})();
+
+
+</script>
+</body></html>
